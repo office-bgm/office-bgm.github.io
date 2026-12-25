@@ -241,4 +241,9 @@ window.bgmState=()=>{let p=0;try{const v=cur();p=(posOf(v)-from(v))/(v[1]-from(v
 // 試し鳴らし（曲はそのあいだ小さくする）
 const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();vo.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 }</script>
-<script type="module" src="scene.js"></script></body></html>
+<script>
+// 新しい版が出ていたら、曲が止まっている時だけ自動で読み直す
+const VER='ec5a9fa7';async function fresher(){try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER&&!want&&!location.search.includes(v))location.replace('?v='+v)}catch{}}
+fresher();setInterval(fresher,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+</script>
+<script type="module" src="scene.js?v=ec5a9fa7"></script></body></html>
