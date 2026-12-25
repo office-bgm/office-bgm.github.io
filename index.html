@@ -82,7 +82,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 #vol{appearance:none;background:none;height:44px;flex:1;width:0;--v:50%}
 #vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),#e2b673) 0/var(--v) 100% no-repeat,#5a2f0f38}#vol::-moz-range-track{height:3px;border-radius:2px;background:#5a2f0f38}#vol::-moz-range-progress{height:3px;background:var(--gold)}
 #vol::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d);box-shadow:0 0 0 1px #ffffffa6,0 5px 10px -2px #4a260a99}#vol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d)}
-#foot{display:flex;justify-content:space-between}#foot button,#shut,#back{min-height:44px;padding:0 4px;border:0;background:none;font:400 14px "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:#5a3a2259;text-underline-offset:5px}#foot button:hover,#shut:hover,#back:hover{text-decoration-color:currentColor}
+#foot{display:flex;justify-content:space-between;align-items:center}#ver{font-size:13px;color:var(--sub);white-space:nowrap}#foot button,#shut,#back{min-height:44px;padding:0 4px;border:0;background:none;font:400 14px "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:#5a3a2259;text-underline-offset:5px}#foot button:hover,#shut:hover,#back:hover{text-decoration-color:currentColor}
 /* 設定（押した時だけ出る） */
 #opt{position:fixed;z-index:4;right:max(20px,2.4vw);bottom:246px;width:400px;max-height:calc(100vh - 266px);overflow:auto;padding:8px 22px 20px;display:grid;gap:12px;background:linear-gradient(155deg,#fffaf2e6,#fdf0dcd1)}
 #shut{justify-self:end}#back{justify-self:start}
@@ -123,7 +123,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 <div id="dock">
 <div id="now"><div><p id="msg" role="status">準備しています</p><p id="sub"></p><p id="nx"></p></div><button id="next" class="k" aria-label="次の動画"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button><button id="play" class="k"></button></div>
 <div id="row"><div id="days"></div><label id="volw"><span id="vh">音量</span><input id="vol" type="range" min="5" max="100" value="50" aria-label="音量"><output id="vn" for="vol">50</output></label></div>
-<div id="foot"><button id="no" type="button">この動画は流さない</button><button id="upd" type="button" hidden>新しい画面があります。押すと新しくなります</button><button id="gear" type="button" aria-expanded="false" aria-controls="opt">設定</button></div>
+<div id="foot"><button id="no" type="button">この動画は流さない</button><span id="ver"></span><button id="upd" type="button" hidden>新しい画面があります。押すと新しくなります</button><button id="gear" type="button" aria-expanded="false" aria-controls="opt">設定</button></div>
 </div></div>
 <section id="opt" aria-label="設定" hidden>
 <button id="shut" type="button" aria-label="設定を閉じる">閉じる</button>
@@ -247,9 +247,9 @@ window.bgmState=()=>{let p=0;try{const v=cur();p=(posOf(v)-from(v))/(v[1]-from(v
 const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();vo.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 
 // 新しい版が出ていたら、止まっている時は自動で読み直す。流れている時は「新しくする」ボタンを出す
-const VER='b93711bb';let checking=false;
+const VER='0fbd55e3';let checking=false;
 const renew=()=>{save();going=true;location.pathname&&location.search?location.replace(location.pathname):location.reload()};
-async function fresher(){if(checking||going)return;checking=true;try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER){/* 新しいページが本当に届くのを確かめてから（ブラウザの控えも入れ替わる） */const h=await(await fetch(location.pathname,{cache:'reload'})).text();if(h.includes("VER='"+v+"'")){if(want)$('upd').hidden=false;else renew()}}}catch{}checking=false}
-$('upd').onclick=renew;window.bgmFresh=fresher;window.bgmVer=VER;fresher();setInterval(fresher,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+async function fresher(){if(checking||going)return;checking=true;try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER){/* 新しいページが本当に届くのを確かめてから（ブラウザの控えも入れ替わる） */const h=await(await fetch(location.pathname,{cache:'reload'})).text();if(h.includes("VER='"+v+"'")){if(want){$('upd').hidden=false;$('ver').hidden=true}else renew()}}}catch{}checking=false}
+$('upd').onclick=renew;window.bgmFresh=fresher;window.bgmVer=VER;const NO='25（12/25）';$('ver').textContent='バージョン '+NO;fresher();setInterval(fresher,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 }</script>
-<script type="module" src="scene.js?v=b93711bb"></script></body></html>
+<script type="module" src="scene.js?v=0fbd55e3"></script></body></html>
