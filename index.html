@@ -72,7 +72,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 #next{width:44px;min-width:44px}#play{width:52px;min-width:52px;color:var(--ink);background:linear-gradient(155deg,#fffdf8,#f6e6cb);box-shadow:inset 0 0 0 1px #fff,0 8px 16px -8px #4a260a99}
 #row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
 #days,#kind,#bellset{display:grid;gap:3px;padding:4px;border-radius:16px;background:#6b3f1a14;box-shadow:inset 0 1px 3px #5a2f0f2e,0 1px 0 #ffffff73}
-#days{grid-template-columns:repeat(5,minmax(0,1fr))}#kind,#bellset{grid-template-columns:1fr 1fr}
+#days{grid-template-columns:repeat(5,minmax(0,1fr))}#kind{grid-template-columns:repeat(3,1fr)}#bellset{grid-template-columns:1fr 1fr}
 #days button,#kind button,#bellset button{aspect-ratio:auto;min-height:44px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);cursor:pointer;font:500 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;transition:background .25s,color .25s}
 #days button{font-size:21px}#days button:hover:not([aria-pressed=true]),#kind button:hover:not([aria-pressed=true]),#bellset button:hover:not([aria-pressed=true]){background:#ffffff59}
 #days [aria-pressed=true],#kind [aria-pressed=true],#bellset [aria-pressed=true]{--k:var(--d,var(--c));color:#fff;background:radial-gradient(120% 90% at 22% 0,#ffffff66,#fff0 55%),linear-gradient(160deg,color-mix(in srgb,var(--k) 82%,#ffd9a8),var(--k) 62%,color-mix(in srgb,var(--k) 84%,#200a00));box-shadow:inset 0 0 0 1px #ffffff40,0 6px 12px -7px color-mix(in srgb,var(--k) 75%,#3a1600)}
@@ -122,7 +122,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 </div></div>
 <section id="opt" aria-label="設定" hidden>
 <button id="shut" type="button" aria-label="設定を閉じる">閉じる</button>
-<div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
+<div id="kind" role="group" aria-label="曲の種類"><button data-k="c">カフェ</button><button data-k="p">ピアノ</button><button data-k="g">ギター</button></div>
 <ul id="list"></ul><div id="songs" hidden><p>このあとの曲</p><ol></ol></div><button id="back" type="button" hidden></button>
 <label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・17時に鳴ります</small></span></label>
 <label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label>
@@ -132,7 +132,11 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 </main>
 <script>{
 // [YouTubeのID, 終わり(秒), 題名, チャンネル, はじまり(秒)] を曜日ごとに。p=ピアノ中心 g=ギター＆ピアノ
-const L={"p":[[["Ka7IngmKsbo",42897,"ジャズとボサノバピアノ","Coffee Jazz Music"],["dXnxI1RtTZs",42896,"春のジャズとボサノバピアノ","Coffee Jazz Music"]],
+const L={"c":[[["SjQ1z5_VfRE",7260,"静かな冬の図書館カフェ","Kokoro Music Room"],["vDbQeOobRHM",7369,"雪の日の図書館カフェ","Kokoro Music Room"],["AAXx0UHqjYs",7397,"ほっとする冬のひととき","Kokoro Music Room"],["sq5VneyY-Eo",7269,"心ほっこり冬のカフェ","Kokoro Music Room"]],
+[["U74Pmp4BJok",10801,"雨の日のスターバックス","Chill Mori BGM"],["zsNginYeQx4",10843,"陽だまりの植物カフェ","Chill Mori BGM"],["vLELmuZijIo",10976,"雨の日の図書館","Chill Mori BGM"]],
+[["Leq2aO0ckLs",7201,"心ほどける喫茶店","Sleep Forest"],["rYekSOkVCPU",7801,"珈琲とレコードの喫茶店","Sleep Forest"],["v22YKNeRyLI",7201,"午後の喫茶店","Sleep Forest"],["_7gcc7ye8ag",7201,"隠れ家喫茶のジャズピアノ","Sleep Forest"]],
+[["Wxao0mu9VLM",14819,"モーニングカフェ","あのね - cozy crossing"],["aCHUgZIxG1M",8225,"スターバックスカフェのジャズ","あのね - cozy crossing"],["tGfeZaCElno",7885,"居心地のいいカフェ","Solace Crossing"]],
+[["_mP1PVebplE",10800,"読書用のピアノ","Calma Musica"],["lqPCHdJhhv0",28841,"集中できる静かな音楽","Calma Musica"],["o84mPFqLQEo",28978,"静かな音楽メドレー","Calma Musica"]]],"p":[[["Ka7IngmKsbo",42897,"ジャズとボサノバピアノ","Coffee Jazz Music"],["dXnxI1RtTZs",42896,"春のジャズとボサノバピアノ","Coffee Jazz Music"]],
 [["IXgKeLbxRaY",28273,"ホテルのソロピアノ","Jazz Lounge Piano BGM"],["NzUyLYY60DU",9739,"ホテルのソロピアノ 1","Jazz Lounge Piano BGM"],["j81q5RQhwSQ",3836,"ジャズ・ラウンジピアノ","Jazz Lounge Piano BGM"]],
 [["5749TCdQR5E",15161,"朝のピアノソロ","Classical Tunes"],["PKAAJF8Fet0",34806,"ニューヨークのピアノソロ","Classical Tunes"]],
 [["sDbq00NUBrg",36791,"ボサノバピアノ","Relax Music"],["pR7wqdjeV9s",7521,"エレガント・ボサノバ","Relax Music"]],
@@ -151,7 +155,8 @@ const $=i=>document.getElementById(i),W='月火水木金',COL=['#a34a2c','#a83f5
 const now=()=>new Date(Date.now()+(window.bgmShift||0)),stamp=()=>now().toDateString(),today=()=>{const w=now().getDay();return w>0&&w<6?w-1:0};
 let st={};try{st=JSON.parse(localStorage.bgmyt)||{}}catch{}
 if(st.date!=stamp()){st.pos={};st.date=stamp();delete st.day}
-let kind=st.kind||'p',day=st.day??today(),i=0,want=false,mode='',yt=null,ready=false,playing=false,bad=0,seen=stamp();
+if(!st.cafe){st.cafe=1;st.kind='c'}/* カフェを足したとき、一度だけカフェに合わせる */
+let kind=L[st.kind]?st.kind:'c',day=st.day??today(),i=0,want=false,mode='',yt=null,ready=false,playing=false,bad=0,seen=stamp();
 const save=()=>{try{localStorage.bgmyt=JSON.stringify({...st,kind,vol:$('vol').value,auto:$('auto').checked,talk:$('talk').checked})}catch{}};
 const list=()=>{const a=L[kind][day],b=a.filter(v=>!(st.no||[]).includes(v[0]));return b.length?b:a},from=v=>v[4]||0,posOf=v=>Math.max(st.pos[v[0]]||0,from(v)),cur=()=>list()[i],hm=s=>`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}`,icon=d=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
 $('ring').innerHTML=Array.from({length:72},(_,n)=>`<line x1="200" y1="3" x2="200" y2="13" transform="rotate(${n*5} 200 200)"/>`).join('');const leds=[...$('ring').children];
