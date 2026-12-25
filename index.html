@@ -150,18 +150,23 @@ function ui(){const v=cur(),on=want&&(playing||mode=='noon'||mode=='back');docum
  $('msg').textContent=mode=='end'?'17:00':mode=='back'?'12:45':mode?'お昼休み':v[2];$('sub').textContent=mode=='end'?'今日はここまで。おつかれさまでした':mode=='back'?'チャイムのあと、曲がはじまります':mode?'12:45にチャイムが鳴って再開します':v[3];
  $('list').replaceChildren(...list().map((x,n)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),t=document.createElement('time');s.textContent=x[2];t.textContent=hm(x[1]);b.className=n==i?'now':'';b.onclick=()=>{i=n;want=true;load()};b.append(s,t);li.append(b);return li}));meter()}
 function meter(){let p=0;try{p=playing?yt.getCurrentTime()/cur()[1]:(st.pos[cur()[0]]||0)/cur()[1]}catch{}$('armg').style.setProperty('--a',(p*15).toFixed(2)+'deg');leds.forEach((l,n)=>l.classList.toggle('lit',n/72<p))}
-let part=0;const vol=()=>{const v=+$('vol').value;$('vn').textContent=v;$('vol').style.setProperty('--v',(v-5)/.95+'%');au.volume=(v/100)**1.5;if(ready)yt.setVolume(part?v*.15:v)};
-function load(){mode='';au.pause();if(!ready){ui();return}const o={videoId:cur()[0],startSeconds:Math.max(0,(st.pos[cur()[0]]||0)-2)};if(o.startSeconds>cur()[1]-30)o.startSeconds=0;vol();want?yt.loadVideoById(o):yt.cueVideoById(o);ui()}
+let part=0;const VO={};for(const k of['1000','1200','1245','1700']){VO[k]=new Audio(`m/v/${k}.mp3`);VO[k].preload='auto'}
+let vo=VO['1000'];const SAY=1.9,busyVo=()=>!vo.paused&&!vo.ended; // チャイムの余韻に重ねて、1.9秒から声を出す
+const say=(k,end)=>{vo.pause();vo=VO[k];vo.currentTime=0;vo.volume=Math.max(.25,($('vol').value/100)**1.2);vo.onended=end;vo.play().catch(end)};
+const hush=()=>{mode='';part=0;au.pause();vo.pause()};
+const rise=async()=>{part=0;const v=+$('vol').value;for(const q of[.35,.6,.8]){if(ready&&!part)yt.setVolume(v*q);await new Promise(r=>setTimeout(r,130))}vol()};
+const vol=()=>{const v=+$('vol').value;$('vn').textContent=v;$('vol').style.setProperty('--v',(v-5)/.95+'%');au.volume=(v/100)**1.5;if(ready)yt.setVolume(part?v*.15:v)};
+function load(){hush();if(!ready){ui();return}const o={videoId:cur()[0],startSeconds:Math.max(0,(st.pos[cur()[0]]||0)-2)};if(o.startSeconds>cur()[1]-30)o.startSeconds=0;vol();want?yt.loadVideoById(o):yt.cueVideoById(o);ui()}
 function pick(d){day=st.day=d;save();i=0;const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k;load()}
 function next(){i++;if(i>=list().length){i=0;list().forEach(v=>delete st.pos[v[0]])}load()}
-function start(){want=true;if(mode){mode='';au.pause()}if(!ready)return ui();vol();yt.playVideo();ui()}
-function halt(){want=false;mode='';au.pause();if(ready)yt.pauseVideo();playing=false;save();ui()}
+function start(){want=true;if(mode)hush();if(!ready)return ui();vol();yt.playVideo();ui()}
+function halt(){want=false;hush();if(ready)yt.pauseVideo();playing=false;save();ui()}
 $('play').onclick=$('disc').onclick=()=>{if(mode=='rest')return start();if(want&&(playing||mode))return halt();if(seen!=stamp()){seen=st.date=stamp();st.pos={};delete st.day;want=true;return pick(today())}start()};
 $('next').onclick=()=>{want=true;next()};document.querySelectorAll('#days button').forEach((b,n)=>b.onclick=()=>pick(n));
 document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;save();pick(day)});$('vol').oninput=()=>{vol();save()};$('auto').onchange=$('talk').onchange=save;
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()[0],playerVars:{playsinline:1,rel:0,start:Math.max(0,st.pos[cur()[0]]|0)},events:{
  onReady(){ready=true;vol();if(want)yt.playVideo();ui()},
- onStateChange(e){const s=e.data;if(s==1){bad=0;playing=true;want=true;if(mode){mode='';au.pause()}}else if(s==0){playing=false;st.pos[cur()[0]]=cur()[1];if(want)return next()}else if(s==2){playing=false;if(!busy&&!mode)want=false}ui()},
+ onStateChange(e){const s=e.data;if(s==1){bad=0;playing=true;want=true;if(mode&&mode!='back')hush()}else if(s==0){playing=false;st.pos[cur()[0]]=cur()[1];if(want)return next()}else if(s==2){playing=false;if(!busy&&!mode)want=false}ui()},
  onError(){if(++bad<4)next();else{want=false;playing=false;ui();$('msg').textContent='動画を開けませんでした';$('sub').textContent='通信を確認して、別の曜日か種類を選んでください'}}}})};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('msg').textContent='YouTubeにつながりません';$('sub').textContent='会社の通信でYouTubeが止められていないか確認してください'};document.head.append(s)}
 // 時間割: 12:00 チャイム→休み（無音を流して待つ）→12:45 チャイム→再開→17:00 チャイム→終わり
@@ -170,12 +175,12 @@ const bell=()=>['c1','c3'].includes(st.bell)?st.bell:'c1';
 const done=()=>{halt();vol();$('sub').textContent='17:00 今日はここまで。おつかれさまでした'};
 let said=false;const VT={noon:'1200',back:'1245',end:'1700'},talk=()=>$('talk').checked;
 const file=(f,m)=>{said=false;mode=m;au.loop=m=='rest';au.src=`m/${f}.mp3`;vol();au.play().catch(()=>{if(m=='end'&&mode=='end')done()});ui()};
-const fade=async()=>{for(let v=+$('vol').value,n=10;n--;){yt.setVolume(v*n/10);await new Promise(r=>setTimeout(r,200))}yt.pauseVideo();playing=false};
-// 10:00〜10:05 コーヒー休憩: 曲は止めず、カップと小さな音で知らせる
-let cafe=false,trial=0;const cup=new Audio();window.bgmCup=cup;
-const over=()=>{part=0;vol()};
-// 曲を小さくして、チャイム→声の順に重ねる（曲は止めない）
-const call=k=>{part=1;cup.src=k=='1000'?'m/coffee.mp3':`m/${bell()}.mp3`;cup.onended=()=>{if(part==1&&talk()){part=2;cup.src=`m/v/${k}.mp3`;cup.play().catch(over)}else over()};cup.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);cup.play().catch(over)};
+const fade=async()=>{for(let v=+$('vol').value,n=10;n--;){yt.setVolume(v*n/10);await new Promise(r=>setTimeout(r,120))}yt.pauseVideo();playing=false};
+// 10:00〜10:05 コーヒー休憩: 曲は止めず、カップと、チャイムと声で知らせる
+let cafe=false,trial=0;const cup=new Audio();window.bgmCup=cup;window.bgmVo=()=>!vo.paused&&vo.src.split('/').pop();
+const over=()=>{if(!busyVo())rise()};
+// 曲を小さくして、チャイムと声を重ねる（曲は止めない）
+const call=k=>{let told=false;part=1;cup.src=`m/${bell()}.mp3`;cup.ontimeupdate=()=>{if(told||cup.currentTime<SAY)return;told=true;if(talk())say(k,over)};cup.onended=()=>{if(!talk())over()};cup.volume=Math.max(.2,($('vol').value/100)**1.5);vol();cup.play().catch(over)};
 const cafeTick=(t,p)=>{const auto=$('auto').checked,real=auto&&t>=36000&&t<36300,on=real||Date.now()<trial;if(auto&&playing)for(const [x,k]of[[36000,'1000']])if(p<x&&t>=x&&t<x+60)call(k);if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);if(on)$('cafe').innerHTML='<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
 document.querySelectorAll('#try button').forEach(b=>b.onclick=()=>{tb.pause();call(b.dataset.t);trial=b.dataset.t=='1000'?Date.now()+10000:0;cafeTick(sec(),sec())});
 async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(want&&!busy&&st.pos[cur()[0]]>=cur()[1]){next();return}/* 2時間で別のチャンネルへ */if(t%10==0)save();meter()}
@@ -183,7 +188,9 @@ async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing){try{
  try{if(at(61200)){await fade();await new Promise(r=>setTimeout(r,400));t-61200<120?file(bell(),'end'):done()}
  else if(at(45900)){if(playing)await fade();t-45900<120?file(bell(),'back'):start()}
  else if(at(43200)){await fade();t-43200<120?file(bell(),'noon'):file('rest','rest');await new Promise(r=>setTimeout(r,400))}}finally{busy=false}}
-au.onended=()=>{if(VT[mode]&&!said&&talk()){const m=mode;said=true;au.src=`m/v/${VT[m]}.mp3`;au.play().catch(()=>au.onended());return}if(mode=='noon')file('rest','rest');else if(mode=='back')start();else if(mode=='end')done()};
+au.ontimeupdate=()=>{if(!VT[mode]||said||au.currentTime<SAY)return;said=true;if(talk())say(VT[mode],after);if(mode=='back'){part=1;vol();want=true;yt.playVideo()}/* 曲は小さく先に始めておく */};
+const after=()=>{if(busyVo()||mode!='back'&&!au.paused&&!au.ended)return;if(mode=='noon')file('rest','rest');else if(mode=='back'){mode='';rise();if(!playing)yt.playVideo();ui()}else if(mode=='end')done()};
+au.onended=after;
 try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'])));w.onmessage=tick;w.onerror=()=>setInterval(tick,1000)}catch{setInterval(tick,1000)}
 addEventListener('beforeunload',e=>{save();if(want){e.preventDefault();e.returnValue=''}});
 // 光の輪: 流れているあいだ、レコードからゆっくり広がる
@@ -196,6 +203,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 $('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('vol').style.setProperty('--v',($('vol').value-5)/.95+'%');$('auto').checked=st.auto!==false;$('talk').checked=st.talk!==false;{const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;$('tap').onclick=()=>$('play').click();
 window.bgmState=()=>{let p=0;try{p=(st.pos[cur()[0]]||0)/cur()[1]}catch{}return{playing,cafe,day,color:COL[day],p:Math.min(1,p)}};
 // 試し鳴らし（曲はそのあいだ小さくする）
-const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
+const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();vo.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 }</script>
 <script type="module" src="scene.js"></script></body></html>
