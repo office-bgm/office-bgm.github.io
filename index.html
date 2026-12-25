@@ -2,14 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>BGM</title>
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#dcb47f"><meta name="apple-mobile-web-app-title" content="BGM">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light;--c:#a34a2c;--bg:#eef0ec;--ink:#2b2d2b;--sub:#5a605b;--line:#c3c9c2;--glass:#ffffff8c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--c) 34%,#0000) 0 15%,#0000 15.2%),radial-gradient(circle at 47% 78%,color-mix(in srgb,var(--c) 20%,#0000) 0 19%,#0000 19.2%),linear-gradient(150deg,#f4f4ef,#e3e8e5) fixed;background-color:var(--bg);min-height:100vh;color:var(--ink);font:400 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
 main{max-width:1080px;margin:auto;padding:30px max(4vw,16px) 44px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 40px;align-items:start}
-h1{position:absolute;left:5.5%;bottom:5.4%;margin:0;font:400 clamp(30px,4.6vw,46px)/1 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.06em;color:var(--c)}
-.dot{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+h1{position:absolute;left:5.5%;bottom:5.4%;margin:0;font:400 clamp(30px,4.6vw,46px)/1 Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.06em;color:var(--c)}
+.dot{font-family:Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
 /* プレーヤー本体 */
 #deck{position:relative;aspect-ratio:1/1.02;border-radius:22px;background:linear-gradient(118deg,#ffffffc4 0 22%,#ffffff7a 22.2% 30%,#ffffffa8 30.2% 62%,#ffffff70 62.2%);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px #ffffffd9,inset 0 2px 0 #fff,inset 0 -5px 0 color-mix(in srgb,var(--c) 24%,#ffffff80),0 18px 34px -16px #39433d73}
 #ring{position:absolute;left:2.5%;top:3.5%;width:79%;aspect-ratio:1}
@@ -31,7 +31,7 @@ h1{position:absolute;left:5.5%;bottom:5.4%;margin:0;font:400 clamp(30px,4.6vw,46
 /* 表示窓 */
 #side{display:grid;gap:20px}
 #days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-#days button{aspect-ratio:1;border:0;border-radius:14px;padding:0;box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 0 color-mix(in srgb,var(--d) 30%,#ffffff80),0 8px 14px -8px #39433d80;background:linear-gradient(125deg,color-mix(in srgb,var(--d) 10%,#ffffffd0) 0 45%,color-mix(in srgb,var(--d) 20%,#ffffff90) 45.4%);color:var(--d);font:400 clamp(38px,5.4vw,58px)/1 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;cursor:pointer;transition:background .2s,color .2s}
+#days button{aspect-ratio:1;border:0;border-radius:14px;padding:0;box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 0 color-mix(in srgb,var(--d) 30%,#ffffff80),0 8px 14px -8px #39433d80;background:linear-gradient(125deg,color-mix(in srgb,var(--d) 10%,#ffffffd0) 0 45%,color-mix(in srgb,var(--d) 20%,#ffffff90) 45.4%);color:var(--d);font:400 clamp(38px,5.4vw,58px)/1 Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;cursor:pointer;transition:background .2s,color .2s}
 #days [aria-pressed=true]{background:linear-gradient(125deg,color-mix(in srgb,var(--d) 86%,#fff) 0 45%,var(--d) 45.4%);color:#fff}
 .set{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:18px}
 label{display:block;font-size:14px;color:var(--sub)}input{display:block;width:100%;height:44px;font:inherit;font-size:16px;accent-color:var(--c)}
@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 #kind button{min-height:48px;border:0;border-radius:12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;background:#ffffffa6;box-shadow:inset 0 0 0 1px #fff,0 6px 12px -8px #39433d80}
 #kind [aria-pressed=true]{background:var(--c);color:#fff}
 #list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#list button{display:flex;gap:12px;width:100%;min-height:46px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-#list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list time{font:16px "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--sub)}#list .now{color:var(--c);font-weight:700}
+#list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list time{font:16px Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;color:var(--sub)}#list .now{color:var(--c);font-weight:700}
 /* 3Dの部屋（使えない端末では上の平らなプレーヤーのまま） */
 #stage{display:none}.gl #stage{display:block;position:relative;grid-column:1/-1;height:min(66vh,56vw);min-height:300px;margin:-30px calc(50% - 50vw) 0;overflow:hidden;background:#efd9b8}
 #stage canvas{width:100%;height:100%;display:block}#tap{position:absolute;inset:0;border:0;background:none;cursor:pointer}
@@ -62,12 +62,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 body{background:linear-gradient(#dcb47f,#f0dfc3 150px,#f6ecdc 520px)}
 #lcd{background:linear-gradient(160deg,#fffaf0,#f7e9d2);border-radius:22px;padding:16px;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #e3cba6,0 7px 0 #c99f6b,0 24px 30px -12px #7a4d2480}
 #tv{border-radius:12px;box-shadow:0 0 0 3px #c99a58,0 0 0 4px #8f6430}
-#msg{font-weight:700;font-size:23px}
+#msg{font-weight:600;font-size:22px}
 #days button,#kind button,#bells button{border-radius:16px;font-weight:700;background:linear-gradient(165deg,#fffdf6,#f3e2c6);box-shadow:inset 0 2px 0 #fff,0 6px 0 #cfa673,0 14px 16px -6px #7a4d2470;transition:transform .12s,box-shadow .12s}
 #days button{margin-bottom:6px;font-size:clamp(32px,4.4vw,46px)}
-#days [aria-pressed=true],#kind [aria-pressed=true]{transform:translateY(4px);color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--d,var(--c)) 74%,#fff),var(--d,var(--c)) 70%);box-shadow:inset 0 2px 0 #ffffff80,0 2px 0 color-mix(in srgb,var(--d,var(--c)) 65%,#000),0 8px 10px -5px #7a4d2480}
+#days [aria-pressed=true],#kind [aria-pressed=true],#bells [aria-pressed=true]{transform:translateY(4px);color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--d,var(--c)) 74%,#fff),var(--d,var(--c)) 70%);box-shadow:inset 0 2px 0 #ffffff80,0 2px 0 color-mix(in srgb,var(--d,var(--c)) 65%,#000),0 8px 10px -5px #7a4d2480}
 #kind button{min-height:52px}#days button:active,#kind button:active,#bells button:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #cfa673}
-#bells{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--sub)}#bells button{min-height:44px;padding:0 16px;border:0;font:inherit;font-size:15px;color:var(--c);cursor:pointer}
+#bells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:14px;color:var(--sub)}#bells p{grid-column:1/-1;margin:0}#bells button{min-height:46px;padding:0 4px;border:0;font:inherit;font-size:15px;color:var(--c);cursor:pointer}
 #vol{appearance:none;background:none}#vol::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#e0c59c;box-shadow:inset 0 2px 3px #7a4d2470}#vol::-moz-range-track{height:12px;border-radius:6px;background:#e0c59c}
 #vol::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9bd,#d9a55c 55%,#a06f33);box-shadow:0 4px 6px #7a4d2480}#vol::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9bd,#d9a55c 55%,#a06f33)}
 #list time{font-size:15px}
@@ -95,7 +95,7 @@ body{background:linear-gradient(#dcb47f,#f0dfc3 150px,#f6ecdc 520px)}
 <div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
 <div class="set"><label>音量<input id="vol" type="range" min="5" max="100" value="50"></label>
 <label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>12:00休み→12:45再開→17:00終了</small></span></label></div>
-<div id="bells">チャイムを聴く<button data-b="noon">12:00</button><button data-b="back">12:45</button></div>
+<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音（押すと鳴って、それに決まります）</p><button data-b="c1">ハープ</button><button data-b="c2">エレピ</button><button data-b="c3">カリンバ</button><button data-b="c4">鐘ひとつ</button></div>
 <ul id="list"></ul>
 </div>
 <p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しています。広告が出ることがあります。止めたところは覚えていて、その日のうちは続きから始まります。</p>
@@ -143,13 +143,14 @@ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('msg').textContent='YouTubeにつながりません';$('sub').textContent='会社の通信でYouTubeが止められていないか確認してください'};document.head.append(s)}
 // 時間割: 12:00 チャイム→休み（無音を流して待つ）→12:45 チャイム→再開→17:00 終わり
 let last=0,busy=false;const sec=()=>{const d=now();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()};last=sec();
+const bell=()=>['c1','c2','c3','c4'].includes(st.bell)?st.bell:'c1';
 const file=(f,m)=>{mode=m;au.loop=m=='rest';au.src=`m/${f}.mp3`;vol();au.play().catch(()=>{});ui()};
 const fade=async()=>{for(let v=+$('vol').value,n=10;n--;){yt.setVolume(v*n/10);await new Promise(r=>setTimeout(r,200))}yt.pauseVideo();playing=false};
 async function tick(){const t=sec(),p=last;last=t;if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(t%10==0)save();meter()}
  if(busy||!want||!ready||!$('auto').checked||t<p)return;const at=x=>p<x&&t>=x;busy=true;
  try{if(at(61200)){await fade();await new Promise(r=>setTimeout(r,400));halt();vol();$('sub').textContent='17:00 今日はここまで。おつかれさまでした'}
- else if(at(45900)){if(playing)await fade();t-45900<120?file('back','back'):start()}
- else if(at(43200)){await fade();t-43200<120?file('noon','noon'):file('rest','rest');await new Promise(r=>setTimeout(r,400))}}finally{busy=false}}
+ else if(at(45900)){if(playing)await fade();t-45900<120?file(bell(),'back'):start()}
+ else if(at(43200)){await fade();t-43200<120?file(bell(),'noon'):file('rest','rest');await new Promise(r=>setTimeout(r,400))}}finally{busy=false}}
 au.onended=()=>{if(mode=='noon')file('rest','rest');else if(mode=='back')start()};
 try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'])));w.onmessage=tick;w.onerror=()=>setInterval(tick,1000)}catch{setInterval(tick,1000)}
 addEventListener('beforeunload',e=>{save();if(want){e.preventDefault();e.returnValue=''}});
@@ -163,6 +164,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 $('vol').value=st.vol||50;$('auto').checked=st.auto!==false;{const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;$('tap').onclick=()=>$('play').click();
 window.bgmState=()=>{let p=0;try{p=(st.pos[cur()[0]]||0)/cur()[1]}catch{}return{playing,day,color:COL[day],p:Math.min(1,p)}};
 // 試し鳴らし（曲はそのあいだ小さくする）
-const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells button').forEach(b=>b.onclick=()=>{tb.src=`m/${b.dataset.b}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)});window.bgmBell=tb;
+const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells button').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 }</script>
 <script type="module" src="scene.js"></script></body></html>

@@ -67,9 +67,9 @@ const dust=new T.Points(dg,new T.PointsMaterial({size:.045,map:canvas(32,32,g=>{
 // ---- 曜日の色と漢字
 const W='月火水木金';let day=-1;
 function paint(d,c){day=d;const col=new T.Color(c);for(const m of[vinyl,side,tint.material,cart])m.color.copy(col);
- const kan=(g,x,y,s,f)=>{g.fillStyle=f;g.font=`700 ${s}px "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(W[d],x,y)};
+ const kan=(g,x,y,s,f)=>{g.fillStyle=f;g.font=`700 ${s}px Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(W[d],x,y)};
  labelM.map?.dispose();labelM.map=canvas(512,512,(g,w)=>{g.fillStyle='#fdf8ec';g.fillRect(0,0,w,w);g.strokeStyle=c;g.lineWidth=8;g.beginPath();g.arc(256,256,236,0,7);g.stroke();g.lineWidth=3;g.beginPath();g.arc(256,256,214,0,7);g.stroke();g.fillStyle=c;g.globalAlpha=.16;g.beginPath();g.arc(256,256,206,0,7);g.fill()});labelM.needsUpdate=true;
- jacketM.map?.dispose();jacketM.map=canvas(1024,1024,(g,w)=>{g.fillStyle='#fbf1dd';g.fillRect(0,0,w,w);g.fillStyle=c;g.beginPath();g.arc(640,430,300,0,7);g.fill();for(let i=0;i<7;i++){g.fillStyle=i%2?'#fbf1dd':c;g.globalAlpha=i%2?1:.35+.09*i;g.beginPath();g.moveTo(0,1024);for(let x=0;x<=1024;x+=16)g.lineTo(x,650+i*56+Math.sin(x/150+i*.9)*34);g.lineTo(1024,1024);g.fill()}g.globalAlpha=1;kan(g,640,424,380,'#fbf1dd');g.fillStyle=c;g.font='700 80px "Zen Old Mincho",serif';g.textAlign='left';g.fillText('BOSSA',70,130);g.fillText('NOVA',70,224)});jacketM.needsUpdate=true;still=true}
+ jacketM.map?.dispose();jacketM.map=canvas(1024,1024,(g,w)=>{g.fillStyle='#fbf1dd';g.fillRect(0,0,w,w);g.fillStyle=c;g.beginPath();g.arc(640,430,300,0,7);g.fill();for(let i=0;i<7;i++){g.fillStyle=i%2?'#fbf1dd':c;g.globalAlpha=i%2?1:.35+.09*i;g.beginPath();g.moveTo(0,1024);for(let x=0;x<=1024;x+=16)g.lineTo(x,650+i*56+Math.sin(x/150+i*.9)*34);g.lineTo(1024,1024);g.fill()}g.globalAlpha=1;kan(g,640,424,380,'#fbf1dd');g.fillStyle=c;g.font='500 86px Jost,sans-serif';g.textAlign='left';g.fillText('BOSSA',70,130);g.fillText('NOVA',70,224)});jacketM.needsUpdate=true;still=true}
 // ---- カメラ: 針のアップ → 真空管 → メーター → 引き
 const wideP=V(-.5,4.0,9.6),wideL=V(.95,.95,-.7);
 const nW=V(.95,.9,1.25),PA=[V(2.0,1.35,3.5),V(1.75,1.22,2.9),V(2.9,1.75,2.9),V(3.6,2.15,2.7),V(3.45,1.35,2.6),V(2.0,2.4,5.2),wideP],LA=[nW,nW,V(3.4,1.7,-1.2),V(4.2,1.8,-1.6),V(3.95,.85,-1),V(1.5,1,-.6),wideL];
@@ -97,4 +97,4 @@ function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);e
 function loop(t){requestAnimationFrame(loop);const busy=window.bgmState().playing||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt)}
 R.domElement.addEventListener('webglcontextlost',()=>document.body.classList.remove('gl'));
 window.bgmSceneTest={go(t,n=1){tour=t;for(let i=0;i<n;i++)draw(.05)},wide(n){tour=-1;pos.copy(wideP);look.copy(wideL);for(let i=0;i<n;i++)draw(.05)},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles})};
-await document.fonts.load('700 100px "Zen Old Mincho"',W+'BOSSANOVA').catch(()=>{});document.body.classList.add('gl');size();requestAnimationFrame(loop);
+await Promise.all([document.fonts.load('700 100px "Zen Kaku Gothic New"',W),document.fonts.load('500 86px Jost','BOSSANOVA')]).catch(()=>{});document.body.classList.add('gl');size();requestAnimationFrame(loop);
