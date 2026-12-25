@@ -50,51 +50,51 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 #kind [aria-pressed=true]{background:var(--c);color:#fff}
 #list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#list button{display:flex;gap:12px;width:100%;min-height:46px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 #list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list time{font:16px Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;color:var(--sub)}#list .now{color:var(--c);font-weight:700}
-/* 3Dの机をページの下まで続け、その上に薄いすりガラスの板を置く */
-:root{--ink:#33261c;--sub:#6a5442;--line:#5a3a2229;--gold:#b98645;--bg:#e6c497}
+/* 3Dの部屋を画面いっぱいに見せ、下に小さな動画と細い操作バーだけを置く */
+:root{--ink:#33261c;--sub:#5f4937;--line:#5a3a2229;--gold:#b98645;--bg:#e6c497}
 body{background:linear-gradient(#e8c491,#d9b07c)}
+[hidden]{display:none!important}
 #room{position:fixed;inset:0;z-index:-1;background:#e0b985}#room canvas{width:100%;height:100%;display:block}
-#room::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 42% 30%,#0000 45%,#5b2f1259),linear-gradient(#0000 55%,#fff1da40)}
-#stage{display:none}.gl #stage{display:block;position:relative;grid-column:1/-1;height:min(66vh,56vw);min-height:300px;margin:-30px calc(50% - 50vw) 0}
+#room::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 46% 34%,#0000 52%,#5b2f1247)}
+main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
+#stage{display:none}.gl #stage{display:block;position:relative;height:calc(100vh - 244px);min-height:320px;margin:0 calc(0px - max(20px,2.4vw))}
 #tap{position:absolute;inset:0;border:0;background:none;cursor:pointer;width:100%}
-.gl #deck{position:absolute;inset:auto;right:max(4vw,16px,50vw - 520px);top:calc(max(300px,min(66vh,56vw)) - 96px);width:150px;aspect-ratio:auto;height:76px;background:none;box-shadow:none;backdrop-filter:none}
-.gl #deck>:not(.k){display:none}.gl #play{right:0;bottom:0;width:72px}.gl #next{right:86px;bottom:10px;width:52px}
-.gl main{gap:20px;padding-bottom:36px}
-#side{grid-column:1/-1;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:stretch}
-#lcd,#ctl,#cafe{background:linear-gradient(155deg,#fffaf2b8,#fff4e273 48%,#fff8ec99);backdrop-filter:blur(22px) saturate(1.25);border:1px solid #ffffff8c;border-radius:26px;box-shadow:inset 0 1px 0 #ffffffd9,inset 0 0 40px #ffffff38,0 30px 60px -28px #4a260ab3,0 4px 14px -6px #4a260a40}
-#lcd,#ctl{padding:20px}#ctl{display:grid;gap:22px;align-content:start;padding:24px}
-#tv{border-radius:14px;box-shadow:0 14px 28px -16px #2b1404b3}
-#msg{font-weight:500;font-size:21px;color:var(--ink);margin-top:16px}#sub{color:var(--sub);font-size:14px;margin-bottom:12px}
-#list{border-color:var(--line)}#list li:last-child button{border-bottom:0}#list button{border-color:var(--line);font-size:14px;color:var(--sub);min-height:44px}#list time{font-size:14px;font-weight:400}#list .now{color:var(--ink);font-weight:700}#list .now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,#0000);margin-left:4px}
-/* 選ぶボタン: 溝の中に、色つきアクリルの札がひとつ */
-#days,#kind,#bellset{display:grid;gap:4px;padding:5px;border-radius:20px;background:#6b3f1a17;box-shadow:inset 0 1px 4px #5a2f0f33,0 1px 0 #ffffff8c}
-#kind,#bellset{grid-template-columns:1fr 1fr;border-radius:16px}
-#days button,#kind button,#bellset button{border:0;background:none;box-shadow:none;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-#days button{aspect-ratio:1.12;border-radius:15px;font:500 clamp(25px,3vw,33px)/1 Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
-#kind button,#bellset button{min-height:44px;border-radius:12px;font:500 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-#days button:hover,#kind button:hover,#bellset button:hover{background:#ffffff59}
-#days [aria-pressed=true],#kind [aria-pressed=true],#bellset [aria-pressed=true]{--k:var(--d,var(--c));color:#fff;background:radial-gradient(120% 90% at 22% 0,#ffffff70,#fff0 55%),linear-gradient(160deg,color-mix(in srgb,var(--k) 82%,#ffd9a8),var(--k) 62%,color-mix(in srgb,var(--k) 84%,#200a00));box-shadow:inset 0 0 0 1px #ffffff40,inset 0 1px 0 #ffffff99,0 8px 16px -7px color-mix(in srgb,var(--k) 75%,#3a1600)}
-/* 音量 */
-.set{grid-template-columns:minmax(0,1fr);gap:18px}
-#vh{display:flex;justify-content:space-between;align-items:flex-end;font-size:14px}#vn{font:300 46px/.9 Jost,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-#vol{appearance:none;background:none;height:34px;--v:50%}
-#vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),#e2b673) 0/var(--v) 100% no-repeat,#5a2f0f2e}#vol::-moz-range-track{height:3px;border-radius:2px;background:#5a2f0f2e}#vol::-moz-range-progress{height:3px;background:var(--gold)}
+#deck{max-width:520px;margin:20px auto}.gl #deck{display:none}
+#bar{display:flex;gap:16px;align-items:stretch;justify-content:center;padding-top:4px}
+#tv{flex:none;width:374px;height:210px;min-height:200px;aspect-ratio:auto;border-radius:18px;background:#2b1a0e40;box-shadow:0 0 0 1px #ffffff66,0 24px 44px -22px #2b1404cc}
+#dock,#opt,#cafe{background:linear-gradient(155deg,#fffaf28f,#fff4e24d 50%,#fff8ec73);backdrop-filter:blur(18px) saturate(1.2);border:1px solid #ffffff80;border-radius:24px;box-shadow:inset 0 1px 0 #ffffffcc,0 24px 50px -28px #4a260ab3}
+#dock{flex:0 1 720px;height:210px;padding:16px 22px 10px;display:flex;flex-direction:column;justify-content:space-between}
+#now{display:flex;align-items:center;gap:12px}#now>div{flex:1}
+#msg{margin:0;font:500 20px/1.35 Jost,"Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sub{margin:0;font-size:13.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k{position:static;flex:none;color:var(--ink);background:none;box-shadow:inset 0 0 0 1px #5a3a2240}.k:hover{background:#ffffff66}
+#next{width:44px;min-width:44px}#play{width:52px;min-width:52px;color:var(--ink);background:linear-gradient(155deg,#fffdf8,#f6e6cb);box-shadow:inset 0 0 0 1px #fff,0 8px 16px -8px #4a260a99}
+#row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+#days,#kind,#bellset{display:grid;gap:3px;padding:4px;border-radius:16px;background:#6b3f1a14;box-shadow:inset 0 1px 3px #5a2f0f2e,0 1px 0 #ffffff73}
+#days{grid-template-columns:repeat(5,minmax(0,1fr))}#kind,#bellset{grid-template-columns:1fr 1fr}
+#days button,#kind button,#bellset button{aspect-ratio:auto;min-height:44px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);cursor:pointer;font:500 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;transition:background .25s,color .25s}
+#days button{font-size:21px}#days button:hover,#kind button:hover,#bellset button:hover{background:#ffffff59}
+#days [aria-pressed=true],#kind [aria-pressed=true],#bellset [aria-pressed=true]{--k:var(--d,var(--c));color:#fff;background:radial-gradient(120% 90% at 22% 0,#ffffff66,#fff0 55%),linear-gradient(160deg,color-mix(in srgb,var(--k) 82%,#ffd9a8),var(--k) 62%,color-mix(in srgb,var(--k) 84%,#200a00));box-shadow:inset 0 0 0 1px #ffffff40,0 6px 12px -7px color-mix(in srgb,var(--k) 75%,#3a1600)}
+#volw{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--ink)}#vh{flex:none}#vn{flex:none;width:52px;text-align:right;font:300 34px/1 Jost,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#vol{appearance:none;background:none;height:44px;flex:1;width:0;--v:50%}
+#vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),#e2b673) 0/var(--v) 100% no-repeat,#5a2f0f38}#vol::-moz-range-track{height:3px;border-radius:2px;background:#5a2f0f38}#vol::-moz-range-progress{height:3px;background:var(--gold)}
 #vol::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d);box-shadow:0 0 0 1px #ffffffa6,0 5px 10px -2px #4a260a99}#vol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d)}
-/* 切りかえスイッチ */
+#foot{display:flex;justify-content:space-between}#foot button,#shut,#back{min-height:44px;padding:0 4px;border:0;background:none;font:400 14px "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:#5a3a2259;text-underline-offset:5px}#foot button:hover,#shut:hover,#back:hover{text-decoration-color:currentColor}
+/* 設定（押した時だけ出る） */
+#opt{position:fixed;z-index:4;right:max(20px,2.4vw);bottom:246px;width:400px;max-height:calc(100vh - 266px);overflow:auto;padding:8px 22px 20px;display:grid;gap:12px;background:linear-gradient(155deg,#fffaf2e6,#fdf0dcd1)}
+#shut{justify-self:end}#back{justify-self:start}
+#list{border-color:var(--line)}#list button{border-color:var(--line);font-size:14px;color:var(--sub);min-height:44px}#list time{font-size:14px;font-weight:400}#list .now{color:var(--ink);font-weight:700}#list .now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);margin-left:4px}
 .chk{flex-direction:row-reverse;justify-content:space-between;font-size:15px;min-height:44px}.chk small{font-size:12.5px}
-.chk input{appearance:none;width:46px;height:27px;margin:0;border-radius:14px;background:#5a2f0f33;box-shadow:inset 0 1px 4px #5a2f0f4d,0 1px 0 #ffffff8c;position:relative;transition:background .25s;cursor:pointer}
+.chk input{appearance:none;width:46px;height:27px;margin:0;border-radius:14px;background:#5a2f0f40;box-shadow:inset 0 1px 4px #5a2f0f4d;position:relative;transition:background .25s;cursor:pointer}
 .chk input::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f6e7cd);box-shadow:0 3px 6px -1px #4a260a80;transition:transform .25s}
 .chk input:checked{background:linear-gradient(90deg,#c9985a,var(--gold))}.chk input:checked::after{transform:translateX(19px)}
-#bells{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}#bells p{margin:0;font-size:14px;color:var(--sub)}
+#bells{display:grid;gap:8px}#bells p{margin:0;font-size:14px;color:var(--sub)}
 #try{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#try button{min-height:44px;border:0;border-left:1px solid var(--line);background:none;font:400 16px Jost,sans-serif;color:var(--ink);cursor:pointer}#try button:first-child{border-left:0}#try button:hover{color:var(--c)}
-/* 再生・次へ */
-.gl .k,.k{border:0}.gl #play{color:#fff;background:radial-gradient(circle at 32% 20%,#ffffff8c,#fff0 46%),linear-gradient(155deg,color-mix(in srgb,var(--c) 78%,#ffd9a8),var(--c) 60%,color-mix(in srgb,var(--c) 80%,#200a00));box-shadow:inset 0 0 0 1px #ffffff4d,inset 0 -8px 14px -8px #ffffff59,0 16px 28px -10px #3a1600cc}
-.gl #next{color:var(--ink);background:linear-gradient(155deg,#fffaf2cc,#fff4e280);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px #ffffffa6,0 12px 22px -10px #3a1600a6}
-.note{padding:0 6px;font-size:12.5px;color:#4d3421}
+.note{font-size:12.5px;color:var(--sub)}
 #cafe{position:absolute;z-index:3;left:50%;top:18px;transform:translate(-50%,-110px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:18px;padding:14px 28px;color:var(--ink);font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
 #cafe.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 #cafe b{font:300 54px/1 Jost,sans-serif;letter-spacing:-.02em}#cafe small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
-@media(max-width:820px){.gl #stage{margin-top:-16px}.gl #play{width:60px}.gl #next{width:46px;right:72px;bottom:7px}#side{grid-template-columns:minmax(0,1fr);gap:16px}#lcd,#ctl{padding:16px;border-radius:22px}}
+@media(max-width:940px){.gl #stage{height:max(300px,calc(100vh - 510px))}#bar{flex-direction:column;align-items:center}#tv,#dock{width:100%;max-width:560px;flex:none}#dock{height:auto;gap:12px;padding:16px 16px 6px}#opt{position:static;width:100%;max-width:560px;max-height:none;margin:16px auto 0}}
+@media(max-width:560px){#row{grid-template-columns:minmax(0,1fr);gap:8px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
 <main>
@@ -110,37 +110,42 @@ body{background:linear-gradient(#e8c491,#d9b07c)}
 <rect x="864" y="26" width="52" height="58" rx="5" fill="#59605a"/><path d="M764 590l32 28-62 70-32-28z" fill="#59605a"/><path d="M709 652l32 28-10 11-32-28z" style="fill:var(--c)"/></g>
 <circle cx="890" cy="146" r="18" fill="#8f9790"/></svg>
 <h1>BGM</h1>
-<button id="next" class="k" aria-label="次の動画"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
-<button id="play" class="k"></button>
 </div>
-<div id="side">
-<div id="lcd"><div id="tv"><div id="yt"></div></div><p id="msg" class="dot" role="status">準備しています</p><p id="sub"></p><ul id="list"></ul></div>
-<div id="ctl"><div id="days"></div>
-<div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
-<div class="set"><label><span id="vh">音量<output id="vn" for="vol">50</output></span><input id="vol" type="range" min="5" max="100" value="50"></label>
-<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・17時に鳴ります</small></span></label></div>
-<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1700">17:00</button></div></div>
+<div id="bar">
+<div id="tv"><div id="yt"></div></div>
+<div id="dock">
+<div id="now"><div><p id="msg" role="status">準備しています</p><p id="sub"></p></div><button id="next" class="k" aria-label="次の動画"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button><button id="play" class="k"></button></div>
+<div id="row"><div id="days"></div><label id="volw"><span id="vh">音量</span><input id="vol" type="range" min="5" max="100" value="50" aria-label="音量"><output id="vn" for="vol">50</output></label></div>
+<div id="foot"><button id="no" type="button">この動画は流さない</button><button id="gear" type="button" aria-expanded="false" aria-controls="opt">設定</button></div>
 </div></div>
-<p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しています。広告が出ることがあります。止めたところは覚えていて、その日のうちは続きから始まります。</p>
+<section id="opt" aria-label="設定" hidden>
+<button id="shut" type="button" aria-label="設定を閉じる">閉じる</button>
+<div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
+<ul id="list"></ul><button id="back" type="button" hidden></button>
+<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・17時に鳴ります</small></span></label>
+<label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label>
+<div id="bells"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1700">17:00</button></div></div>
+<p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しているので、広告が出ることがあります。</p>
+</section>
 </main>
 <script>{
-// [YouTubeのID, 長さ(秒), 題名, チャンネル] を曜日ごとに。p=ピアノ中心 g=ギター＆ピアノ
-const L={"p":[[["K2Q6YO3Ez44",7200,"カフェミュージック ジャズ＆ボサノバ","Cafe Music BGM channel"],["jCoZEbsoYh4",7200,"ジャズとボサノバピアノの朝","Cat Coffee"],["y9C3z7YFQX8",7200,"オフィスのジャズ＆ボサノバ","Heartful Cafe Music"],["e1qK8kLpLmQ",4717,"緑の見える静かなカフェ","Blue Hour Bossa Nova"],["ZMGzxoojioI",4415,"ラウンジボサノバ ピアノ","Noriko Lounge Piano"]],
-[["pR7wqdjeV9s",7200,"エレガント・ボサノバ","Relax Music"],["gSotO_4iZlo",7200,"パリのカフェのボサノバピアノ","Chill Café Music"],["ILHVttSZzng",4009,"大人のおしゃれカフェ","HummingBird Chillout music"],["xYOliHI2HeA",7200,"カフェに似合うジャズ・ボサノバ","Jazz Lounge Piano BGM"],["T2HdICk7_6M",4269,"ポジティブ・ジャズ","Golden Roast Jazz Club"]],
-[["Efr53DWH4kE",7200,"ゆったりした日のボサノバ","Jazz Alchemy Quartet"],["polizGfJ17Q",7200,"コーヒーショップのボサノバ","Relax Cafe Music"],["FharY6llwJ4",7200,"穏やかな朝のジャズ","Bossa Nova Nebula"],["xG41XaxyU-o",4275,"やわらかい朝のジャズ","Jazz Harmony Official"],["RyHg3l_BdUg",4391,"やわらかいエレガント・ジャズ","Americano Melody Jazz"]],
-[["GkqhHEAy1zw",7200,"ハッピーモーニング・カフェ","Cafe Music BGM channel"],["4NOBw0tSxps",7200,"コモ湖の朝カフェ","Soft Jazz Music"],["EJ8Rti-CRFY",5794,"やわらかい朝のボサノバ","Focus Mode Jazz"],["FHZfULZxlcA",4376,"スイート・モーニング・ジャズ","Moonbrew Café Jazz"],["SrET6QbSHTU",7200,"オフィスミュージック","Heartful Cafe Music"]],
-[["H72GbE0tuUA",7200,"エレガント・ボサノバ 2","Relax Music"],["oBgDzCTVt64",7200,"ジャズ・オフィス","Jazz For Soul"],["w4KXI6xtkkY",3645,"心やすらぐ冬の朝時間","Jazz & Bossa Café Music"],["yzlV5VVfjnE",7200,"朝のカフェ・ジャズ","Cafe Cozy Jazz"],["E4eff5_D6_U",4324,"エレガント・ジャズ","Creamyy Tones Music"]]],"g":[[["Kt7LGYWr5P8",7200,"ボサノバカフェ Bossa 118","Smooth Sound Café"],["MEmvk3ZSs0M",7200,"朝カフェのピアノ＆ギター","BGM channel"],["ShNJtUeKOLc",7200,"ボサ・カフェミュージック","Jazz Music DEA Channel"],["A6v2-os7SVw",5116,"耳から森林浴","Cafe Music Roots"],["nlEjegwaKx8",3091,"ギターとベースのボサノバ","Myriorama Duo"]],
-[["SzjwVtY5boo",7200,"癒しのボサノバギター","BGM channel"],["x7esTIq07_k",7200,"ブラジルのボサノバ","Relax-Planet"],["6KMy5Bazcg8",6416,"庭先で楽しむお茶とボサノヴァ","Natural Sonic"],["mrUxgVwEeVM",7200,"ボサノヴァ・ギター","Bossa Bliss"]],
-[["Y-JQ-RCyPpQ",7200,"ボサノバ＆ジャズ","Cafe Music BGM channel"],["flf0AX-cIAk",7200,"ボサノバカフェ Bossa 174","Smooth Sound Café"],["ARy8taX9Pek",5137,"カフェ・ド・ブラジル","Vinyl Tropical"],["9bAL8V27g2w",5745,"作業がはかどるボサノバ","CafeMomentum"],["YTpDlQvvT3Q",4237,"ハッピー・ジャズ","Golden Roast Jazz Club"]],
-[["MNwZ4WMxXYk",7200,"森カフェのジャズ＆ボサノバ","BGM channel"],["tmFnfnKMcPw",7200,"レストランのボサノバ","Joe E. Todd"],["JvQQzYF3lUo",3783,"フルートのボサノバ","ConcertPine BGM"],["svgoqsdYqx8",7200,"一日のはじまりのボサノバ","Morning Bossa Sounds"],["FFUoJJxcung",3643,"心地よいボサノバ","HummingBird Chillout music"]],
-[["gYi2Z-gCTB0",7200,"フルートのボサノバ・ジャズ","Mauro Senise"],["3y1fQy-axHg",7200,"ボサノバカフェ Bossa 328","Smooth Sound Café"],["wR__3bqwsRQ",7200,"トム・ジョビン名曲集","Guilherme Santini"],["WjPd-jWna6I",7200,"午後のジャズ＆ボサノバ","Heartful Cafe Music"]]]};
+// [YouTubeのID, 終わり(秒), 題名, チャンネル, はじまり(秒)] を曜日ごとに。p=ピアノ中心 g=ギター＆ピアノ
+const L={"p":[[["ZMGzxoojioI",4415,"ラウンジボサノバ ピアノ","Noriko Lounge Piano"],["AhbA4YSwnAo",7200,"ラウンジピアノ 27曲","Sangah Noona"],["SZiJHa_XRuM",3138,"ジョビンのピアノソロ","Apostolos Balanos"],["NzUyLYY60DU",7200,"ホテルのソロピアノ","Jazz Lounge Piano BGM"],["5749TCdQR5E",7200,"朝のピアノソロ","Classical Tunes"]],
+[["avTkRL97au8",3600,"静かなカフェのピアノソロ","Wafu - Bossa Nova Jazz"],["6NXo0p0fe_0",7200,"ラウンジピアノ 23曲","Sangah Noona"],["S9CuswpZBs4",3900,"ピアノソロ 名曲集 2","Noriko Lounge Piano"],["PKAAJF8Fet0",7200,"ニューヨークのピアノソロ","Classical Tunes"],["eJLw1w3odcg",3960,"ビージー・アデールのソロ","Green Hill Music"],["W8-iESxOUKk",3960,"ホテルラウンジのピアノ","Akiko Kato"]],
+[["olWhFbmgIJk",2424,"ピアノのボサノバ","TheMusicCafe"],["IXgKeLbxRaY",7200,"ホテルのソロピアノ 2","Jazz Lounge Piano BGM"],["9XcBfUr_gCE",4230,"ジャズ名曲のピアノソロ","Daeyoun Kim"],["FecR2xPY-nc",7200,"五つ星ホテルのピアノ","Sangah Noona"],["r6LpjD3kDqk",5680,"ピアノソロ 名曲集 3","Noriko Lounge Piano"]],
+[["W-x7hvZ3kGI",7200,"ラウンジピアノ 38曲","Sangah Noona"],["Y0qdVRQLYVY",3960,"ピアノソロ 名曲集 4","Noriko Lounge Piano"],["IXgKeLbxRaY",14400,"ホテルのソロピアノ 3","Jazz Lounge Piano BGM",7200],["zdl4GzkZRKk",2880,"ホテルのラウンジピアノ","MIYAピアノ"],["PKAAJF8Fet0",14400,"ニューヨークのピアノソロ 2","Classical Tunes",7200]],
+[["pl2BAYr5Z3Y",5375,"ピアノソロ バラード集","Noriko Lounge Piano"],["IXgKeLbxRaY",21600,"ホテルのソロピアノ 4","Jazz Lounge Piano BGM",14400],["MueuR03Pv9k",2880,"生演奏のラウンジピアノ","Sangah Noona"],["PKAAJF8Fet0",21600,"ニューヨークのピアノソロ 3","Classical Tunes",14400],["js3QvO-25RE",3960,"ジャズバラードのピアノ","あなたとピアノと音楽と"]]],"g":[[["Kt7LGYWr5P8",7200,"ボサノバカフェ Bossa 118","Smooth Sound Café"],["aFEAl_xlCzM",4320,"ジャズ＆ボサノバ ソロギター","TomohisaKumagai"],["vjM-8c-djWA",7200,"リラックスボサノバ ギター","Cafe Music BGM channel"],["_N3fCxf_Ks0",3960,"ギターデュオ","Aun Chatchai"],["RR8kqpXdqyo",7200,"やわらかいソロギター","ASMR Easycalm"]],
+[["SzjwVtY5boo",7200,"癒しのボサノバギター","BGM channel"],["HyieceItXDU",7200,"ボサノバカフェ Bossa 224","Smooth Sound Café"],["WwoJTtfi4mE",3600,"ゆったりソロギター","Noctaflow"],["9bBI4-kqU58",3600,"ショーロとボサノバのソロギター","山崎岳一"],["CxbaAweTGH8",7200,"朝のコーヒーとボサノバギター","Cafe Music BGM channel"]],
+[["dv2LPDXWiHQ",7200,"ボサノバギター","BGM channel"],["pNkRM6K9NfY",7200,"カフェのボサノバギター","Cafe Music BGM channel"],["LjoD_Wsd43U",3600,"ソロ・ジャズギター","Andy Brown"],["29rCINOEJZI",7200,"冬のボサノバカフェ Bossa 035","Smooth Sound Café"],["_oAuzOVpG40",3600,"ブラジルのギター","Global Guitar Tunes"]],
+[["YCPM1Yp52n4",7200,"やさしいボサノバギター","Lounge Music"],["sOjjaB5B3JU",7200,"癒しのボサノバギター 2","BGM channel"],["CxbaAweTGH8",14400,"朝のコーヒーとボサノバギター 2","Cafe Music BGM channel",7200],["Q_my620LHJI",7200,"ボサノバカフェ Bossa 357","Smooth Sound Café"]],
+[["flf0AX-cIAk",7200,"ボサノバカフェ Bossa 174","Smooth Sound Café"],["Yo2-2EhyUXk",3060,"ソロ・ジャズギター 2","Andy Brown"],["YCPM1Yp52n4",14400,"やさしいボサノバギター 2","Lounge Music",7200],["pNkRM6K9NfY",14400,"カフェのボサノバギター 2","Cafe Music BGM channel",7200],["SzjwVtY5boo",12240,"癒しのボサノバギター 3","BGM channel",7200]]]};
 const $=i=>document.getElementById(i),W='月火水木金',COL=['#a34a2c','#a83f52','#4d6a3a','#2f6472','#7a5a1e'],au=new Audio();
 const now=()=>new Date(Date.now()+(window.bgmShift||0)),stamp=()=>now().toDateString(),today=()=>{const w=now().getDay();return w>0&&w<6?w-1:0};
 let st={};try{st=JSON.parse(localStorage.bgmyt)||{}}catch{}
 if(st.date!=stamp()){st.pos={};st.date=stamp();delete st.day}
 let kind=st.kind||'p',day=st.day??today(),i=0,want=false,mode='',yt=null,ready=false,playing=false,bad=0,seen=stamp();
 const save=()=>{try{localStorage.bgmyt=JSON.stringify({...st,kind,vol:$('vol').value,auto:$('auto').checked,talk:$('talk').checked})}catch{}};
-const list=()=>L[kind][day],cur=()=>list()[i],hm=s=>`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}`,icon=d=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
+const list=()=>{const a=L[kind][day],b=a.filter(v=>!(st.no||[]).includes(v[0]));return b.length?b:a},from=v=>v[4]||0,posOf=v=>Math.max(st.pos[v[0]]||0,from(v)),cur=()=>list()[i],hm=s=>`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}`,icon=d=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
 $('ring').innerHTML=Array.from({length:72},(_,n)=>`<line x1="200" y1="3" x2="200" y2="13" transform="rotate(${n*5} 200 200)"/>`).join('');const leds=[...$('ring').children];
 $('days').innerHTML=[...W].map((w,n)=>`<button aria-label="${w}曜日" style="--d:${COL[n]}">${w}</button>`).join('');
 function ui(){const v=cur(),on=want&&(playing||mode=='noon'||mode=='back');document.documentElement.style.setProperty('--c',COL[day]);
@@ -148,23 +153,23 @@ function ui(){const v=cur(),on=want&&(playing||mode=='noon'||mode=='back');docum
  $('disc').classList.toggle('on',playing);$('armg').classList.toggle('on',playing);
  document.querySelectorAll('#days button').forEach((b,n)=>b.setAttribute('aria-pressed',n==day));document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==kind));
  $('msg').textContent=mode=='end'?'17:00':mode=='back'?'12:45':mode?'お昼休み':v[2];$('sub').textContent=mode=='end'?'今日はここまで。おつかれさまでした':mode=='back'?'チャイムのあと、曲がはじまります':mode?'12:45にチャイムが鳴って再開します':v[3];
- $('list').replaceChildren(...list().map((x,n)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),t=document.createElement('time');s.textContent=x[2];t.textContent=hm(x[1]);b.className=n==i?'now':'';b.onclick=()=>{i=n;want=true;load()};b.append(s,t);li.append(b);return li}));meter()}
-function meter(){let p=0;try{p=playing?yt.getCurrentTime()/cur()[1]:(st.pos[cur()[0]]||0)/cur()[1]}catch{}$('armg').style.setProperty('--a',(p*15).toFixed(2)+'deg');leds.forEach((l,n)=>l.classList.toggle('lit',n/72<p))}
+ $('list').replaceChildren(...list().map((x,n)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),t=document.createElement('time');s.textContent=x[2];t.textContent=hm(x[1]-from(x));b.className=n==i?'now':'';b.onclick=()=>{i=n;want=true;load()};b.append(s,t);li.append(b);return li}));meter()}
+function meter(){let p=0;try{const v=cur();p=((playing?yt.getCurrentTime():posOf(v))-from(v))/(v[1]-from(v))}catch{}$('armg').style.setProperty('--a',(p*15).toFixed(2)+'deg');leds.forEach((l,n)=>l.classList.toggle('lit',n/72<p))}
 let part=0;const VO={};for(const k of['1000','1200','1245','1700']){VO[k]=new Audio(`m/v/${k}.mp3`);VO[k].preload='auto'}
 let vo=VO['1000'];const SAY=1.9,busyVo=()=>!vo.paused&&!vo.ended; // チャイムの余韻に重ねて、1.9秒から声を出す
 const say=(k,end)=>{vo.pause();vo=VO[k];vo.currentTime=0;vo.volume=Math.max(.25,($('vol').value/100)**1.2);vo.onended=end;vo.play().catch(end)};
 const hush=()=>{mode='';part=0;au.pause();vo.pause()};
 const rise=async()=>{part=0;const v=+$('vol').value;for(const q of[.35,.6,.8]){if(ready&&!part)yt.setVolume(v*q);await new Promise(r=>setTimeout(r,130))}vol()};
 const vol=()=>{const v=+$('vol').value;$('vn').textContent=v;$('vol').style.setProperty('--v',(v-5)/.95+'%');au.volume=(v/100)**1.5;if(ready)yt.setVolume(part?v*.15:v)};
-function load(){hush();if(!ready){ui();return}const o={videoId:cur()[0],startSeconds:Math.max(0,(st.pos[cur()[0]]||0)-2)};if(o.startSeconds>cur()[1]-30)o.startSeconds=0;vol();want?yt.loadVideoById(o):yt.cueVideoById(o);ui()}
-function pick(d){day=st.day=d;save();i=0;const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k;load()}
+let fresh=0;function load(){hush();if(!ready){ui();return}const o={videoId:cur()[0],startSeconds:Math.max(from(cur()),posOf(cur())-2)};if(o.startSeconds>cur()[1]-30)o.startSeconds=from(cur());fresh=Date.now();vol();want?yt.loadVideoById(o):yt.cueVideoById(o);ui()}
+function pick(d){day=st.day=d;save();i=0;const k=list().findIndex(v=>posOf(v)<v[1]-30);if(k>0)i=k;load()}
 function next(){i++;if(i>=list().length){i=0;list().forEach(v=>delete st.pos[v[0]])}load()}
 function start(){want=true;if(mode)hush();if(!ready)return ui();vol();yt.playVideo();ui()}
 function halt(){want=false;hush();if(ready)yt.pauseVideo();playing=false;save();ui()}
 $('play').onclick=$('disc').onclick=()=>{if(mode=='rest')return start();if(want&&(playing||mode))return halt();if(seen!=stamp()){seen=st.date=stamp();st.pos={};delete st.day;want=true;return pick(today())}start()};
 $('next').onclick=()=>{want=true;next()};document.querySelectorAll('#days button').forEach((b,n)=>b.onclick=()=>pick(n));
 document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;save();pick(day)});$('vol').oninput=()=>{vol();save()};$('auto').onchange=$('talk').onchange=save;
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()[0],playerVars:{playsinline:1,rel:0,start:Math.max(0,st.pos[cur()[0]]|0)},events:{
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()[0],playerVars:{playsinline:1,rel:0,start:posOf(cur())|0},events:{
  onReady(){ready=true;vol();if(want)yt.playVideo();ui()},
  onStateChange(e){const s=e.data;if(s==1){bad=0;playing=true;want=true;if(mode&&mode!='back')hush()}else if(s==0){playing=false;st.pos[cur()[0]]=cur()[1];if(want)return next()}else if(s==2){playing=false;if(!busy&&!mode)want=false}ui()},
  onError(){if(++bad<4)next();else{want=false;playing=false;ui();$('msg').textContent='動画を開けませんでした';$('sub').textContent='通信を確認して、別の曜日か種類を選んでください'}}}})};
@@ -183,7 +188,7 @@ const over=()=>{if(!busyVo())rise()};
 const call=k=>{let told=false;part=1;cup.src=`m/${bell()}.mp3`;cup.ontimeupdate=()=>{if(told||cup.currentTime<SAY)return;told=true;if(talk())say(k,over)};cup.onended=()=>{if(!talk())over()};cup.volume=Math.max(.2,($('vol').value/100)**1.5);vol();cup.play().catch(over)};
 const cafeTick=(t,p)=>{const auto=$('auto').checked,real=auto&&t>=36000&&t<36300,on=real||Date.now()<trial;if(auto&&playing)for(const [x,k]of[[36000,'1000']])if(p<x&&t>=x&&t<x+60)call(k);if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);if(on)$('cafe').innerHTML='<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
 document.querySelectorAll('#try button').forEach(b=>b.onclick=()=>{tb.pause();call(b.dataset.t);trial=b.dataset.t=='1000'?Date.now()+10000:0;cafeTick(sec(),sec())});
-async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(want&&!busy&&st.pos[cur()[0]]>=cur()[1]){next();return}/* 2時間で別のチャンネルへ */if(t%10==0)save();meter()}
+async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing&&Date.now()-fresh>3000){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(want&&!busy&&st.pos[cur()[0]]>=cur()[1]){next();return}/* 2時間で別のチャンネルへ */if(t%10==0)save();meter()}
  if(busy||!want||!ready||!$('auto').checked||t<p)return;const at=x=>p<x&&t>=x;busy=true;
  try{if(at(61200)){await fade();await new Promise(r=>setTimeout(r,400));t-61200<120?file(bell(),'end'):done()}
  else if(at(45900)){if(playing)await fade();t-45900<120?file(bell(),'back'):start()}
@@ -200,8 +205,14 @@ function wave(t){requestAnimationFrame(wave);if(t-lt<33||document.hidden)return;
  g.strokeStyle=`rgba(255,226,160,${a*.35})`;g.lineWidth=w*.016;g.stroke();g.strokeStyle=`rgba(255,250,232,${a*.95})`;g.lineWidth=w*.0034;g.stroke()}
  for(let n=0;n<26;n++){const q=(ph*.05+n*.381)%1,h=n*2.4+ph*.08,r=R*(.35+q*.95),a=Math.sin(q*Math.PI)*amp*(.5+.5*Math.sin(ph*2+n));g.fillStyle=`rgba(255,240,196,${a})`;g.beginPath();g.arc(c+Math.cos(h)*r,c+Math.sin(h)*r,w*.0042,0,7);g.fill()}}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(wave);
-$('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('vol').style.setProperty('--v',($('vol').value-5)/.95+'%');$('auto').checked=st.auto!==false;$('talk').checked=st.talk!==false;{const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;$('tap').onclick=()=>$('play').click();
-window.bgmState=()=>{let p=0;try{p=(st.pos[cur()[0]]||0)/cur()[1]}catch{}return{playing,cafe,day,color:COL[day],p:Math.min(1,p)}};
+$('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('vol').style.setProperty('--v',($('vol').value-5)/.95+'%');$('auto').checked=st.auto!==false;$('talk').checked=st.talk!==false;{const k=list().findIndex(v=>posOf(v)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;
+// 好みでない動画を外す（このパソコンで覚えておく）
+const back=()=>{const n=(st.no||[]).length;$('back').hidden=!n;$('back').textContent=`外した動画を戻す（${n}本）`};back();
+$('no').onclick=()=>{const v=cur();if(list().length<2){$('sub').textContent='この曜日はこれが最後の1本なので、外せません';return}st.no=[...(st.no||[]),v[0]];if(i>=list().length)i=0;save();back();load()};
+$('back').onclick=()=>{const v=cur();st.no=[];i=Math.max(0,list().indexOf(v));save();back();ui()};
+const gear=o=>{$('opt').hidden=!o;$('gear').setAttribute('aria-expanded',o)};$('gear').onclick=()=>gear($('opt').hidden);$('shut').onclick=()=>{gear(false);$('gear').focus()};addEventListener('keydown',e=>{if(e.key=='Escape')gear(false)});
+$('tap').onclick=()=>$('play').click();
+window.bgmState=()=>{let p=0;try{const v=cur();p=(posOf(v)-from(v))/(v[1]-from(v))}catch{}return{playing,cafe,day,color:COL[day],p:Math.min(1,p)}};
 // 試し鳴らし（曲はそのあいだ小さくする）
 const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();vo.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 }</script>
