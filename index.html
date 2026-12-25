@@ -127,7 +127,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 <label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・17時に鳴ります</small></span></label>
 <label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label>
 <div id="bells"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1700">17:00</button></div></div>
-<p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しているので、広告が出ることがあります。</p>
+<p class="note">このページを画面に出している間は、パソコンが自動でスリープしません（17時を過ぎて曲が止まると、ふだんの設定に戻ります）。最小化したり、別のタブに切りかえたりすると効きません。<br>朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しているので、広告が出ることがあります。</p>
 </section>
 </main>
 <script>{
@@ -136,7 +136,7 @@ const L={"c":[[["SjQ1z5_VfRE",7260,"静かな冬の図書館カフェ","Kokoro M
 [["U74Pmp4BJok",10801,"雨の日のスターバックス","Chill Mori BGM"],["zsNginYeQx4",10843,"陽だまりの植物カフェ","Chill Mori BGM"],["vLELmuZijIo",10976,"雨の日の図書館","Chill Mori BGM"]],
 [["Leq2aO0ckLs",7201,"心ほどける喫茶店","Sleep Forest"],["rYekSOkVCPU",7801,"珈琲とレコードの喫茶店","Sleep Forest"],["v22YKNeRyLI",7201,"午後の喫茶店","Sleep Forest"],["_7gcc7ye8ag",7201,"隠れ家喫茶のジャズピアノ","Sleep Forest"]],
 [["Wxao0mu9VLM",14819,"モーニングカフェ","あのね - cozy crossing"],["aCHUgZIxG1M",8225,"スターバックスカフェのジャズ","あのね - cozy crossing"],["tGfeZaCElno",7885,"居心地のいいカフェ","Solace Crossing"]],
-[["_mP1PVebplE",10800,"読書用のピアノ","Calma Musica"],["lqPCHdJhhv0",28841,"集中できる静かな音楽","Calma Musica"],["o84mPFqLQEo",28978,"静かな音楽メドレー","Calma Musica"]]],"p":[[["Ka7IngmKsbo",42897,"ジャズとボサノバピアノ","Coffee Jazz Music"],["dXnxI1RtTZs",42896,"春のジャズとボサノバピアノ","Coffee Jazz Music"]],
+[["e5Ara_73Ano",39563,"スターバックスの冬のジャズ","M Entertainment Smooth Jazz"],["oT__uJBCcA4",42899,"スターバックスの冬の朝","Starbucks Music BGM"],["wcaJLLTSnAQ",42899,"スターバックスのボサノバとジャズ","Starbucks Bossa Coffee"]]],"p":[[["Ka7IngmKsbo",42897,"ジャズとボサノバピアノ","Coffee Jazz Music"],["dXnxI1RtTZs",42896,"春のジャズとボサノバピアノ","Coffee Jazz Music"]],
 [["IXgKeLbxRaY",28273,"ホテルのソロピアノ","Jazz Lounge Piano BGM"],["NzUyLYY60DU",9739,"ホテルのソロピアノ 1","Jazz Lounge Piano BGM"],["j81q5RQhwSQ",3836,"ジャズ・ラウンジピアノ","Jazz Lounge Piano BGM"]],
 [["5749TCdQR5E",15161,"朝のピアノソロ","Classical Tunes"],["PKAAJF8Fet0",34806,"ニューヨークのピアノソロ","Classical Tunes"]],
 [["sDbq00NUBrg",36791,"ボサノバピアノ","Relax Music"],["pR7wqdjeV9s",7521,"エレガント・ボサノバ","Relax Music"]],
@@ -228,6 +228,9 @@ function wave(t){requestAnimationFrame(wave);if(t-lt<33||document.hidden)return;
  for(let n=0;n<26;n++){const q=(ph*.05+n*.381)%1,h=n*2.4+ph*.08,r=R*(.35+q*.95),a=Math.sin(q*Math.PI)*amp*(.5+.5*Math.sin(ph*2+n));g.fillStyle=`rgba(255,240,196,${a})`;g.beginPath();g.arc(c+Math.cos(h)*r,c+Math.sin(h)*r,w*.0042,0,7);g.fill()}}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(wave);
 $('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('vol').style.setProperty('--v',($('vol').value-5)/.95+'%');$('auto').checked=st.auto!==false;$('talk').checked=st.talk!==false;{const k=list().findIndex(v=>posOf(v)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;
+// 開いている間はスリープさせない（17時を過ぎて曲も止まっていたら、ふだんの設定に戻す）
+let lock=null,asking=false;async function awake(){const need=document.visibilityState=='visible'&&(sec()<17*3600+60||want);if(!need){if(lock)lock.release().catch(()=>{});return}if(lock||asking||!navigator.wakeLock)return;asking=true;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch{}asking=false}
+window.bgmAwake=()=>!!lock;awake();setInterval(awake,15000);document.addEventListener('visibilitychange',awake);addEventListener('click',awake);
 // 好みでない動画を外す（このパソコンで覚えておく）
 const back=()=>{const n=(st.no||[]).length;$('back').hidden=!n;$('back').textContent=`外した動画を戻す（${n}本）`};back();
 $('no').onclick=()=>{const v=cur();if(list().length<2){$('sub').textContent='この曜日はこれが最後の1本なので、外せません';return}st.no=[...(st.no||[]),v[0]];if(i>=list().length)i=0;save();back();load()};
