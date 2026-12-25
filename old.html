@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前のBGM</title>
+<meta name="claude:search" content="A background music player for the office that stays out of the way. Press one button and gentle instrumentals keep playing without ads: light bossa nova with nylon guitar and piano on Monday and Wednesday, lo-fi beats with soft rain on Tuesday and Thursday, and a quiet cafe jazz trio on Friday. Skip or hide tracks, set volume and a stop timer. Nordic earth-tone landscape. Also: cafe music, study beats, focus music, BGM app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e1d3,#2b2a26);--ink:light-dark(#38332b,#f0e8da);--card:light-dark(#f7f2e8,#3a3832);--on:#a4553a;--line:light-dark(#8d8069,#8f856f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+header{position:relative;height:clamp(300px,52vh,480px);overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;margin:0;top:24px;left:max(5vw,16px);font-size:clamp(28px,5vw,40px);line-height:1.1;color:#38332b}
+#play{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;border:0;background:var(--on);color:#fff;font:700 18px/1.3 inherit;font-family:inherit;cursor:pointer}
+#play:disabled{background:#756a58;cursor:wait}
+#play svg{position:static;display:block;width:34px;height:34px;margin:0 auto 4px}
+main{max-width:900px;margin:auto;padding:24px max(5vw,16px) 40px}
+#msg{margin:0 0 16px;text-align:center;min-height:1.6em}
+#moods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#moods button{min-height:56px;padding:10px;border:2px solid transparent;border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+#moods b{display:block;font-size:22px;line-height:1.3}#moods span{display:block;word-break:auto-phrase;text-wrap:balance;font-size:13px;line-height:1.4}#next{display:block;margin:0 auto 20px;min-height:44px;padding:0 24px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;cursor:pointer}#next:disabled{opacity:.5}
+#moods [aria-pressed=true]{background:var(--on);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+label{display:block}input,select{width:100%;height:44px;font:inherit;accent-color:var(--on)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.note{font-size:14px;margin:0}
+@media(max-width:600px){#moods{gap:8px}#moods{grid-template-columns:repeat(3,minmax(0,1fr))}.set{grid-template-columns:1fr;gap:12px}}
+#list{list-style:none;margin:20px 0;padding:0;columns:2;column-gap:16px}
+#list li{display:flex;break-inside:avoid;border-bottom:1px solid var(--line)}
+#list button{border:0;background:none;color:var(--ink);font:inherit;min-height:48px;cursor:pointer}
+#list .t{flex:1;text-align:left;padding:4px 8px}#list .t small{font-size:14px;margin-left:8px}
+#list .h{font-size:14px;padding:0 10px}#list .off .t{text-decoration:line-through;opacity:.6}
+#list .now{background:var(--card)}#list .now .t{font-weight:700}
+@media(max-width:600px){#list{columns:1}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect id="sky" width="1200" height="480" fill="#e8cfae"/><circle id="sun" cx="800" cy="130" r="54" fill="#f6ead2"/>
+<path fill="#c3b295" d="M0 270Q180 150 370 235T720 190T1200 245V480H0z"/>
+<path fill="#a3997a" d="M0 320Q240 220 470 300T930 260T1200 310V480H0z"/>
+<path fill="#8fa3a0" d="M0 350H1200V480H0z"/><path fill="#b5c1b9" d="M700 365h200v5H700zM660 385h270v5H660zM735 405h130v5H735z"/>
+<path fill="#6d7258" d="M0 380Q200 320 430 400T820 435T1200 390V480H0z"/>
+<path fill="#4c523f" d="M0 440Q300 390 640 450T1200 435V480H0z"/>
+<g fill="#434a3a"><path d="M330 270l42 90h-24l36 62H276l36-62h-24z"/><path d="M405 315l30 64h-16l26 46h-80l26-46h-16z"/><path d="M905 300l36 78h-20l32 52H857l32-52h-20z"/></g>
+<path fill="#a4553a" d="M770 372h72v56h-72z"/><path fill="#7d3e2a" d="M822 372h20v56h-20z"/><path fill="#4b3b30" d="M760 376l46-34 46 34z"/><path fill="#f6dfa8" d="M782 388h22v20h-22z"/>
+</svg>
+<h1>前のBGM</h1>
+<button id="play">流す</button>
+</header>
+<main>
+<p id="msg" role="status"></p>
+<button id="next">次の曲</button>
+<div id="moods"></div>
+<ul id="list"></ul>
+<div class="set"><label>音量<input id="vol" type="range" min="5" max="100" value="50"></label>
+<label>自動で止める<select id="timer"><option value="0">止めない</option><option value="1">1時間後</option><option value="3">3時間後</option><option value="8">8時間後</option></select></label></div>
+<p class="note">月・水はギターとピアノのボサノバ、火・木は小さな雨音の入ったローファイ、金はカフェジャズです。曜日の4曲が終わると、同じ種類の曲から続けて流れます。「前」には、最初の60曲のうち外さなかったものが入っています。iPhoneの音量は本体のボタンで変えてください。</p>
+<p class="note">楽器の音：MuseScore General / FluidR3 SoundFont（MITライセンス）</p>
+</main>
+<script>{
+const S=[{"f":"1-01","style":"ボサノバ","lead":"ガットギター","sec":132},
+{"f":"1-02","style":"ジャズ","lead":"ピアノ","sec":149},
+{"f":"1-03","style":"アコースティック","lead":"アコギ","sec":181},
+{"f":"1-04","style":"ゆったりボサノバ","lead":"サックス","sec":151},
+{"f":"1-05","style":"ジャズワルツ","lead":"ピアノ","sec":112},
+{"f":"1-06","style":"軽快なサンバ","lead":"フルート","sec":115},
+{"f":"1-07","style":"ソウル風","lead":"エレピ","sec":199},
+{"f":"1-08","style":"ボサノバ","lead":"ビブラフォン","sec":153},
+{"f":"1-09","style":"しっとりバラード","lead":"ピアノ","sec":195},
+{"f":"1-10","style":"パリのカフェ風","lead":"アコーディオン","sec":99},
+{"f":"1-11","style":"ラテン","lead":"トランペット","sec":160},
+{"f":"1-12","style":"ボサノバ","lead":"ピアノ","sec":139},
+{"f":"2-01","style":"ゆったりボサノバ","lead":"フルート","sec":142},
+{"f":"2-02","style":"ソウル風","lead":"ジャズギター","sec":185},
+{"f":"2-03","style":"ジャズ","lead":"ビブラフォン","sec":130},
+{"f":"2-04","style":"ボサノバ","lead":"サックス","sec":158},
+{"f":"2-05","style":"アコースティック","lead":"ガットギター","sec":167},
+{"f":"2-06","style":"ジャズワルツ","lead":"ジャズギター","sec":100},
+{"f":"2-07","style":"しっとりバラード","lead":"サックス","sec":207},
+{"f":"2-08","style":"軽快なサンバ","lead":"ピアノ","sec":110},
+{"f":"2-09","style":"ラテン","lead":"ガットギター","sec":170},
+{"f":"2-10","style":"ボサノバ","lead":"トランペット","sec":149},
+{"f":"2-11","style":"パリのカフェ風","lead":"クラリネット","sec":105},
+{"f":"2-12","style":"ジャズ","lead":"アルトサックス","sec":142},
+{"f":"3-01","style":"ジャズワルツ","lead":"フルート","sec":117},
+{"f":"3-02","style":"ボサノバ","lead":"エレピ","sec":137},
+{"f":"3-03","style":"アコースティック","lead":"ハーモニカ","sec":172},
+{"f":"3-04","style":"ジャズ","lead":"ジャズギター","sec":151},
+{"f":"3-05","style":"ゆったりボサノバ","lead":"チェロ","sec":154},
+{"f":"3-06","style":"ソウル風","lead":"サックス","sec":177},
+{"f":"3-07","style":"軽快なサンバ","lead":"ガットギター","sec":118},
+{"f":"3-08","style":"しっとりバラード","lead":"ジャズギター","sec":183},
+{"f":"3-09","style":"ボサノバ","lead":"クラリネット","sec":155},
+{"f":"3-10","style":"ラテン","lead":"ビブラフォン","sec":154},
+{"f":"3-11","style":"ジャズ","lead":"ピアノ","sec":141},
+{"f":"3-12","style":"パリのカフェ風","lead":"アコーディオン","sec":97},
+{"f":"4-01","style":"ボサノバ","lead":"フルート","sec":160},
+{"f":"4-02","style":"しっとりバラード","lead":"チェロ","sec":201},
+{"f":"4-03","style":"ソウル風","lead":"ビブラフォン","sec":184},
+{"f":"4-04","style":"ジャズワルツ","lead":"サックス","sec":108},
+{"f":"4-05","style":"ジャズ","lead":"クラリネット","sec":137},
+{"f":"4-06","style":"ゆったりボサノバ","lead":"ガットギター","sec":145},
+{"f":"4-07","style":"アコースティック","lead":"ピアノ","sec":160},
+{"f":"4-08","style":"軽快なサンバ","lead":"ジャズギター","sec":113},
+{"f":"4-09","style":"ボサノバ","lead":"アコーディオン","sec":151},
+{"f":"4-10","style":"ジャズ","lead":"トランペット","sec":147},
+{"f":"4-11","style":"ラテン","lead":"ピアノ","sec":167},
+{"f":"4-12","style":"ジャズワルツ","lead":"ビブラフォン","sec":105},
+{"f":"5-01","style":"軽快なサンバ","lead":"サックス","sec":112},
+{"f":"5-02","style":"ボサノバ","lead":"ジャズギター","sec":135},
+{"f":"5-03","style":"パリのカフェ風","lead":"アコーディオン","sec":102},
+{"f":"5-04","style":"ソウル風","lead":"フルート","sec":174},
+{"f":"5-05","style":"ジャズ","lead":"サックス","sec":155},
+{"f":"5-06","style":"アコースティック","lead":"アコギ","sec":174},
+{"f":"5-07","style":"ボサノバ","lead":"ピアノ","sec":147},
+{"f":"5-08","style":"ジャズワルツ","lead":"クラリネット","sec":114},
+{"f":"5-09","style":"ゆったりボサノバ","lead":"ビブラフォン","sec":148},
+{"f":"5-10","style":"ラテン","lead":"サックス","sec":152},
+{"f":"5-11","style":"しっとりバラード","lead":"トランペット","sec":189},
+{"f":"5-12","style":"ボサノバ","lead":"ガットギター","sec":128}];
+const C=[{"f":"f1-1","style":"ボサノバ","lead":"","sec":232},
+{"f":"f1-2","style":"ボサノバ","lead":"","sec":245},
+{"f":"f1-3","style":"ボサノバ","lead":"","sec":243},
+{"f":"f1-4","style":"ボサノバ","lead":"","sec":240},
+{"f":"f2-1","style":"ローファイ","lead":"","sec":229},
+{"f":"f2-2","style":"ローファイ","lead":"","sec":246},
+{"f":"f2-3","style":"ローファイ","lead":"","sec":240},
+{"f":"f2-4","style":"ローファイ","lead":"","sec":235},
+{"f":"f3-1","style":"ボサノバ","lead":"","sec":232},
+{"f":"f3-2","style":"ボサノバ","lead":"","sec":244},
+{"f":"f3-3","style":"ボサノバ","lead":"","sec":240},
+{"f":"f3-4","style":"ボサノバ","lead":"","sec":236},
+{"f":"f4-1","style":"ローファイ","lead":"","sec":234},
+{"f":"f4-2","style":"ローファイ","lead":"","sec":248},
+{"f":"f4-3","style":"ローファイ","lead":"","sec":238},
+{"f":"f4-4","style":"ローファイ","lead":"","sec":250},
+{"f":"f5-1","style":"カフェジャズ","lead":"","sec":240},
+{"f":"f5-2","style":"カフェジャズ","lead":"","sec":233},
+{"f":"f5-3","style":"カフェジャズ","lead":"","sec":243},
+{"f":"f5-4","style":"カフェジャズ","lead":"","sec":236}];
+// 0〜59は最初の曲、60〜99は欠番（「外す」の記録とずれないように空けてある）、100〜が今の曲
+C.forEach((s,i)=>S[100+i]=s);
+const N=4,B=100,OLD=60;
+const $=i=>document.getElementById(i),au=new Audio(),W='月火水木金',SK=['#e8cfae','#dcc4a0','#c9c3ab','#dcb99a','#d9a988'];
+const old=(()=>{try{return JSON.parse(localStorage.bgm2)||{}}catch{return{}}})(),st=(()=>{try{return JSON.parse(localStorage.bgm3)||{}}catch{return{}}})();
+const off=new Set(st.off||[]),save=()=>{try{localStorage.bgm3=JSON.stringify({off:[...off],vol:$('vol').value})}catch{}};
+let day=0,q=[],pos=0,want=false,stopAt=0,seen='',bad=0;
+const today=()=>{const w=new Date().getDay();return w>0&&w<6?w-1:0},stamp=()=>new Date().toDateString();
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const icon=d=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`,name=s=>s.lead?`${s.style}（${s.lead}）`:s.style,
+ own=d=>d<5?[...Array(N).keys()].map(k=>B+d*N+k):[...Array(OLD).keys()].filter(i=>!off.has(i));
+function ui(){const on=want&&!au.paused,s=S[q[pos]];$('play').innerHTML=on?icon('M6 4h4v16H6zM14 4h4v16h-4z')+'止める':icon('M7 4l13 8-13 8z')+'流す';
+ $('msg').textContent=s?q[pos]<B?`前の曲　${name(s)}`:`${W[(q[pos]-B)/N|0]}曜日 ${(q[pos]-B)%N+1}曲目　${name(s)}`:'残した曲はありません';
+ $('list').innerHTML=(day<5?own(day):q).map((i,k)=>{const s=S[i],o=off.has(i);return`<li class="${o?'off':''} ${i==q[pos]?'now':''}"><button class="t" data-p="${i}">${k+1}. ${s.style}<small>${s.lead}</small></button><button class="h" data-h="${i}" aria-label="${k+1}曲目を${o?'戻す':'外す'}">${o?'戻す':'外す'}</button></li>`}).join('')}
+function set(p){pos=p;if(!S[q[p]]){halt();return}au.src=`m/${S[q[pos]].f}.mp3`;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:name(S[q[pos]]),artist:'前のBGM'});if(want)start();else ui()}
+function pickDay(d,first){day=d;const mine=own(d);q=d<5?[...mine,...[1,0].flatMap(same=>mix(C.map((_,i)=>B+i).filter(i=>!mine.includes(i)&&(S[i].style==S[mine[0]].style)==same)))]:mine;
+ $('sky').setAttribute('fill',SK[d]||SK[2]);document.querySelectorAll('#moods button').forEach((b,i)=>b.setAttribute('aria-pressed',i==d));
+ let p=first??mine.findIndex(i=>!off.has(i));set(p<0?0:p)}
+function next(){for(let k=1;k<=q.length;k++){const p=(pos+k)%q.length;if(!off.has(q[p]))return set(p)}set(pos)}
+async function start(){want=true;if($('timer').value>0&&!stopAt)stopAt=Date.now()+$('timer').value*36e5;try{await au.play();bad=0}catch(e){if(e.name=='NotAllowedError')want=false}ui()}
+function halt(){want=false;stopAt=0;au.pause();ui()}
+$('moods').innerHTML=[...W].map((w,i)=>`<button aria-label="${w}曜日 ${C[i*N].style}"><b>${w}</b><span>${C[i*N].style}</span></button>`).join('')+'<button><b>前</b><span>残した曲</span></button>';
+document.querySelectorAll('#moods button').forEach((b,i)=>b.onclick=()=>pickDay(i));
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){want=true;pickDay(day,(day<5?own(day):q).indexOf(+b.dataset.p))}else{const i=+b.dataset.h;off.has(i)?off.delete(i):off.add(i);save();if(i==q[pos]&&off.has(i))next();else ui()}};
+$('play').onclick=()=>{if(want&&!au.paused)return halt();if(seen!=stamp()){seen=stamp();if(day<5&&today()!=day){want=true;return pickDay(today())}}start()};
+$('next').onclick=next;$('vol').oninput=()=>{au.volume=($('vol').value/100)**2;save()};
+$('timer').onchange=()=>{stopAt=want&&$('timer').value>0?Date.now()+$('timer').value*36e5:0};
+au.ontimeupdate=()=>{if(stopAt&&Date.now()>stopAt)halt()};au.onpause=au.onplay=ui;au.onended=()=>want&&next();
+au.onerror=()=>{if(want&&++bad<4)next();else{want=false;ui();$('msg').textContent='曲を読みこめませんでした。通信を確認して、もう一度押してください'}};
+if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('nexttrack',next);navigator.mediaSession.setActionHandler('play',start);navigator.mediaSession.setActionHandler('pause',halt)}
+$('vol').value=st.vol||old.vol||50;au.volume=($('vol').value/100)**2;seen=stamp();window.bgmAudio=au;pickDay(today());
+}</script></body></html>
