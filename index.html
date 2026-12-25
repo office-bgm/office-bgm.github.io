@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>BGM</title>
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#dcb47f"><meta name="apple-mobile-web-app-title" content="BGM">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--c:#a34a2c;--bg:#eef0ec;--ink:#2b2d2b;--sub:#5a605b;--line:#c3c9c2;--glass:#ffffff8c}
 *{box-sizing:border-box;min-width:0}
@@ -50,32 +50,51 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 #kind [aria-pressed=true]{background:var(--c);color:#fff}
 #list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#list button{display:flex;gap:12px;width:100%;min-height:46px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 #list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list time{font:16px Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;color:var(--sub)}#list .now{color:var(--c);font-weight:700}
-/* 3Dの部屋（使えない端末では上の平らなプレーヤーのまま） */
-#stage{display:none}.gl #stage{display:block;position:relative;grid-column:1/-1;height:min(66vh,56vw);min-height:300px;margin:-30px calc(50% - 50vw) 0;overflow:hidden;background:#efd9b8}
-#stage canvas{width:100%;height:100%;display:block}#tap{position:absolute;inset:0;border:0;background:none;cursor:pointer}
-.gl #deck{position:absolute;inset:auto;right:max(4vw,16px,50vw - 520px);top:calc(max(300px,min(66vh,56vw)) - 92px);width:150px;aspect-ratio:auto;height:76px;background:none;box-shadow:none;backdrop-filter:none}
-.gl #deck>:not(.k){display:none}.gl #play{right:0;bottom:0;width:76px}.gl #next{right:90px;bottom:9px;width:58px}
-.gl #side{grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 34px;align-items:start}.gl #lcd{grid-row:1/7}.gl main{gap:24px}
-@media(max-width:820px){.gl #stage{margin-top:-16px}.gl #play{width:60px}.gl #next{width:46px;right:72px;bottom:7px}.gl #side{grid-template-columns:minmax(0,1fr)}.gl #lcd{grid-row:auto}}
-#cafe{position:absolute;z-index:3;left:50%;top:16px;transform:translate(-50%,-90px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:16px;padding:12px 26px;border-radius:26px;background:linear-gradient(165deg,#fffdf6,#f3e2c6);box-shadow:inset 0 2px 0 #fff,0 5px 0 #cfa673,0 14px 18px -6px #7a4d2480;color:#5a3a22;font-weight:700;font-size:16px;white-space:nowrap;pointer-events:none}
+/* 3Dの机をページの下まで続け、その上に薄いすりガラスの板を置く */
+:root{--ink:#33261c;--sub:#6a5442;--line:#5a3a2229;--gold:#b98645;--bg:#e6c497}
+body{background:linear-gradient(#e8c491,#d9b07c)}
+#room{position:fixed;inset:0;z-index:-1;background:#e0b985}#room canvas{width:100%;height:100%;display:block}
+#room::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 42% 30%,#0000 45%,#5b2f1259),linear-gradient(#0000 55%,#fff1da40)}
+#stage{display:none}.gl #stage{display:block;position:relative;grid-column:1/-1;height:min(66vh,56vw);min-height:300px;margin:-30px calc(50% - 50vw) 0}
+#tap{position:absolute;inset:0;border:0;background:none;cursor:pointer;width:100%}
+.gl #deck{position:absolute;inset:auto;right:max(4vw,16px,50vw - 520px);top:calc(max(300px,min(66vh,56vw)) - 96px);width:150px;aspect-ratio:auto;height:76px;background:none;box-shadow:none;backdrop-filter:none}
+.gl #deck>:not(.k){display:none}.gl #play{right:0;bottom:0;width:72px}.gl #next{right:86px;bottom:10px;width:52px}
+.gl main{gap:20px;padding-bottom:36px}
+#side{grid-column:1/-1;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:stretch}
+#lcd,#ctl,#cafe{background:linear-gradient(155deg,#fffaf2b8,#fff4e273 48%,#fff8ec99);backdrop-filter:blur(22px) saturate(1.25);border:1px solid #ffffff8c;border-radius:26px;box-shadow:inset 0 1px 0 #ffffffd9,inset 0 0 40px #ffffff38,0 30px 60px -28px #4a260ab3,0 4px 14px -6px #4a260a40}
+#lcd,#ctl{padding:20px}#ctl{display:grid;gap:22px;align-content:start;padding:24px}
+#tv{border-radius:14px;box-shadow:0 14px 28px -16px #2b1404b3}
+#msg{font-weight:500;font-size:21px;color:var(--ink);margin-top:16px}#sub{color:var(--sub);font-size:14px;margin-bottom:12px}
+#list{border-color:var(--line)}#list li:last-child button{border-bottom:0}#list button{border-color:var(--line);font-size:14px;color:var(--sub);min-height:44px}#list time{font-size:14px;font-weight:400}#list .now{color:var(--ink);font-weight:700}#list .now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,#0000);margin-left:4px}
+/* 選ぶボタン: 溝の中に、色つきアクリルの札がひとつ */
+#days,#kind,#bellset{display:grid;gap:4px;padding:5px;border-radius:20px;background:#6b3f1a17;box-shadow:inset 0 1px 4px #5a2f0f33,0 1px 0 #ffffff8c}
+#kind,#bellset{grid-template-columns:1fr 1fr;border-radius:16px}
+#days button,#kind button,#bellset button{border:0;background:none;box-shadow:none;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+#days button{aspect-ratio:1.12;border-radius:15px;font:500 clamp(25px,3vw,33px)/1 Jost,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+#kind button,#bellset button{min-height:44px;border-radius:12px;font:500 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+#days button:hover,#kind button:hover,#bellset button:hover{background:#ffffff59}
+#days [aria-pressed=true],#kind [aria-pressed=true],#bellset [aria-pressed=true]{--k:var(--d,var(--c));color:#fff;background:radial-gradient(120% 90% at 22% 0,#ffffff70,#fff0 55%),linear-gradient(160deg,color-mix(in srgb,var(--k) 82%,#ffd9a8),var(--k) 62%,color-mix(in srgb,var(--k) 84%,#200a00));box-shadow:inset 0 0 0 1px #ffffff40,inset 0 1px 0 #ffffff99,0 8px 16px -7px color-mix(in srgb,var(--k) 75%,#3a1600)}
+/* 音量 */
+.set{grid-template-columns:minmax(0,1fr);gap:18px}
+#vh{display:flex;justify-content:space-between;align-items:flex-end;font-size:14px}#vn{font:300 46px/.9 Jost,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#vol{appearance:none;background:none;height:34px;--v:50%}
+#vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),#e2b673) 0/var(--v) 100% no-repeat,#5a2f0f2e}#vol::-moz-range-track{height:3px;border-radius:2px;background:#5a2f0f2e}#vol::-moz-range-progress{height:3px;background:var(--gold)}
+#vol::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d);box-shadow:0 0 0 1px #ffffffa6,0 5px 10px -2px #4a260a99}#vol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f3dcb4 38%,#c18f4d)}
+/* 切りかえスイッチ */
+.chk{flex-direction:row-reverse;justify-content:space-between;font-size:15px;min-height:44px}.chk small{font-size:12.5px}
+.chk input{appearance:none;width:46px;height:27px;margin:0;border-radius:14px;background:#5a2f0f33;box-shadow:inset 0 1px 4px #5a2f0f4d,0 1px 0 #ffffff8c;position:relative;transition:background .25s;cursor:pointer}
+.chk input::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f6e7cd);box-shadow:0 3px 6px -1px #4a260a80;transition:transform .25s}
+.chk input:checked{background:linear-gradient(90deg,#c9985a,var(--gold))}.chk input:checked::after{transform:translateX(19px)}
+#bells{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}#bells p{margin:0;font-size:14px;color:var(--sub)}
+#try{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#try button{min-height:44px;border:0;border-left:1px solid var(--line);background:none;font:400 16px Jost,sans-serif;color:var(--ink);cursor:pointer}#try button:first-child{border-left:0}#try button:hover{color:var(--c)}
+/* 再生・次へ */
+.gl .k,.k{border:0}.gl #play{color:#fff;background:radial-gradient(circle at 32% 20%,#ffffff8c,#fff0 46%),linear-gradient(155deg,color-mix(in srgb,var(--c) 78%,#ffd9a8),var(--c) 60%,color-mix(in srgb,var(--c) 80%,#200a00));box-shadow:inset 0 0 0 1px #ffffff4d,inset 0 -8px 14px -8px #ffffff59,0 16px 28px -10px #3a1600cc}
+.gl #next{color:var(--ink);background:linear-gradient(155deg,#fffaf2cc,#fff4e280);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px #ffffffa6,0 12px 22px -10px #3a1600a6}
+.note{padding:0 6px;font-size:12.5px;color:#4d3421}
+#cafe{position:absolute;z-index:3;left:50%;top:18px;transform:translate(-50%,-110px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:18px;padding:14px 28px;color:var(--ink);font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
 #cafe.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-#cafe b{font:600 52px/1 Jost,sans-serif;color:var(--c)}#cafe small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
-/* 3Dの部屋とつながる、日差しと木の色。ボタンは厚みのある形 */
-:root{--bg:#f3e6d0;--ink:#3a2c21;--sub:#6b5644;--line:#d6bd98}
-body{background:linear-gradient(#dcb47f,#f0dfc3 150px,#f6ecdc 520px)}
-#lcd{background:linear-gradient(160deg,#fffaf0,#f7e9d2);border-radius:22px;padding:16px;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #e3cba6,0 7px 0 #c99f6b,0 24px 30px -12px #7a4d2480}
-#tv{border-radius:12px;box-shadow:0 0 0 3px #c99a58,0 0 0 4px #8f6430}
-#msg{font-weight:600;font-size:22px}
-#days button,#kind button,#bells button{border-radius:16px;font-weight:700;background:linear-gradient(165deg,#fffdf6,#f3e2c6);box-shadow:inset 0 2px 0 #fff,0 6px 0 #cfa673,0 14px 16px -6px #7a4d2470;transition:transform .12s,box-shadow .12s}
-#days button{margin-bottom:6px;font-size:clamp(32px,4.4vw,46px)}
-#days [aria-pressed=true],#kind [aria-pressed=true],#bells [aria-pressed=true]{transform:translateY(4px);color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--d,var(--c)) 74%,#fff),var(--d,var(--c)) 70%);box-shadow:inset 0 2px 0 #ffffff80,0 2px 0 color-mix(in srgb,var(--d,var(--c)) 65%,#000),0 8px 10px -5px #7a4d2480}
-#kind button{min-height:52px}#days button:active,#kind button:active,#bells button:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #cfa673}
-#bells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:14px;color:var(--sub)}#bells p,#cafetry{grid-column:1/-1;margin:0}#cafetry{margin:6px 0}#bells button{min-height:46px;padding:0 4px;border:0;font:inherit;font-size:15px;color:var(--c);cursor:pointer}
-#vh{display:flex;justify-content:space-between;align-items:baseline}#vn{font:600 26px/1 Jost,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
-#vol{appearance:none;background:none}#vol::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#e0c59c;box-shadow:inset 0 2px 3px #7a4d2470}#vol::-moz-range-track{height:12px;border-radius:6px;background:#e0c59c}
-#vol::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9bd,#d9a55c 55%,#a06f33);box-shadow:0 4px 6px #7a4d2480}#vol::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9bd,#d9a55c 55%,#a06f33)}
-#list time{font-size:15px}
-#play{box-shadow:inset 0 3px 2px #ffffff80,0 6px 0 color-mix(in srgb,var(--c) 62%,#000),0 14px 18px -4px #4a2c1480}#next{background:linear-gradient(160deg,#fffdf6,#efdcbc);box-shadow:inset 0 2px 0 #fff,0 5px 0 #c79c66,0 12px 14px -4px #4a2c1470}
+#cafe b{font:300 54px/1 Jost,sans-serif;letter-spacing:-.02em}#cafe small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+@media(max-width:820px){.gl #stage{margin-top:-16px}.gl #play{width:60px}.gl #next{width:46px;right:72px;bottom:7px}#side{grid-template-columns:minmax(0,1fr);gap:16px}#lcd,#ctl{padding:16px;border-radius:22px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
 <main>
@@ -95,33 +114,32 @@ body{background:linear-gradient(#dcb47f,#f0dfc3 150px,#f6ecdc 520px)}
 <button id="play" class="k"></button>
 </div>
 <div id="side">
-<div id="lcd"><div id="tv"><div id="yt"></div></div><p id="msg" class="dot" role="status">準備しています</p><p id="sub"></p></div>
-<div id="days"></div>
+<div id="lcd"><div id="tv"><div id="yt"></div></div><p id="msg" class="dot" role="status">準備しています</p><p id="sub"></p><ul id="list"></ul></div>
+<div id="ctl"><div id="days"></div>
 <div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
 <div class="set"><label><span id="vh">音量<output id="vn" for="vol">50</output></span><input id="vol" type="range" min="5" max="100" value="50"></label>
-<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10:00・12:00・12:45・17:00に鳴ります</small></span></label></div>
-<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音（押すと鳴って、それに決まります）</p><button data-b="c1">ハープ</button><button data-b="c2">エレピ</button><button data-b="c3">カリンバ</button><button data-b="c4">鐘ひとつ</button><button id="cafetry" type="button">10:00のコーヒー休憩をためす</button></div>
-<ul id="list"></ul>
-</div>
+<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・15時・17時に鳴ります</small></span></label></div>
+<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1500">15:00</button><button data-t="1700">17:00</button></div></div>
+</div></div>
 <p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しています。広告が出ることがあります。止めたところは覚えていて、その日のうちは続きから始まります。</p>
 </main>
 <script>{
 // [YouTubeのID, 長さ(秒), 題名, チャンネル] を曜日ごとに。p=ピアノ中心 g=ギター＆ピアノ
-const L={"p":[[["BMKUS0yujLg",12507,"Relaxing Bossa Nova Piano Jazz","Chill Jazz Station"],["jCoZEbsoYh4",11227,"ジャズとボサノバピアノの朝","Cat Coffee"],["w4KXI6xtkkY",3645,"心やすらぐ冬の朝時間","Jazz & Bossa Café Music"]],
-[["dXnxI1RtTZs",42896,"Relaxing Jazz & Bossa Nova Piano","Coffee Jazz Music"]],
-[["ZS1I2JSF-Yw",3644,"気持ちのいい朝カフェで","Jazz & Bossa Café Music"],["ARi7_YchZ34",3627,"白いカフェで聴きたい","Jazz & Bossa Café Music"],["SluvZYYRnac",3714,"晴れやかな朝のカフェで","Jazz & Bossa Café Music"],["NsRT4WuiC7Y",3659,"金木犀が香る窓辺で","Jazz & Bossa Café Music"],["6hs-8lOT3eI",3748,"秋桜を眺める窓辺で","Jazz & Bossa Café Music"],["xZ3lhUrsTGY",3712,"光あふれる冬の朝時間","Jazz & Bossa Café Music"],["Uvv3B6QY0mc",3658,"小さな幸せを感じる朝時間","Jazz & Bossa Café Music"],["5UHfmQQaW3w",3592,"心ときめく朝のカフェで","Jazz & Bossa Café Music"]],
-[["Ka7IngmKsbo",42897,"March Jazz & Bossa Nova Piano","Coffee Jazz Music"]],
-[["9jVykkV6tvQ",42898,"イタリアカフェのボサノバピアノ","Cat Coffee"]]],"g":[[["Kt7LGYWr5P8",11082,"ボサノバカフェ Bossa 118","Smooth Sound Café"],["flf0AX-cIAk",10865,"ボサノバカフェ Bossa 174","Smooth Sound Café"],["3y1fQy-axHg",10868,"ボサノバカフェ Bossa 328","Smooth Sound Café"]],
-[["fKuabQTxJGA",10836,"ボサノバカフェ Bossa 300","Smooth Sound Café"],["z19x1tkjPfw",10813,"ボサノバカフェ Bossa 356","Smooth Sound Café"],["WSHGziKJj88",11085,"ボサノバカフェ Bossa 097","Smooth Sound Café"]],
-[["6IX6-Gyd8-8",10885,"ボサノバカフェ Bossa 178","Smooth Sound Café"],["M7RIVmJ3iX0",10817,"ボサノバカフェ Bossa 349","Smooth Sound Café"],["DVK_ApqXMEs",10837,"ボサノバカフェ Bossa 292","Smooth Sound Café"]],
-[["yyyMRmLBP-0",10822,"ボサノバカフェ Bossa 377","Smooth Sound Café"],["H_30M1J53qU",10824,"ボサノバカフェ Bossa 362","Smooth Sound Café"],["LGPxwf8Dkzc",10874,"ボサノバカフェ Bossa 345","Smooth Sound Café"]],
-[["NvnkdpZsCtM",10812,"ボサノバカフェ Bossa 344","Smooth Sound Café"],["m8EUjddrwu4",10822,"ボサノバカフェ Bossa 376","Smooth Sound Café"],["9xyD-x6r6Ts",10828,"ボサノバカフェ Bossa 311","Smooth Sound Café"]]]};
+const L={"p":[[["K2Q6YO3Ez44",7200,"カフェミュージック ジャズ＆ボサノバ","Cafe Music BGM channel"],["jCoZEbsoYh4",7200,"ジャズとボサノバピアノの朝","Cat Coffee"],["y9C3z7YFQX8",7200,"オフィスのジャズ＆ボサノバ","Heartful Cafe Music"],["e1qK8kLpLmQ",4717,"緑の見える静かなカフェ","Blue Hour Bossa Nova"],["ZMGzxoojioI",4415,"ラウンジボサノバ ピアノ","Noriko Lounge Piano"]],
+[["pR7wqdjeV9s",7200,"エレガント・ボサノバ","Relax Music"],["gSotO_4iZlo",7200,"パリのカフェのボサノバピアノ","Chill Café Music"],["ILHVttSZzng",4009,"大人のおしゃれカフェ","HummingBird Chillout music"],["xYOliHI2HeA",7200,"カフェに似合うジャズ・ボサノバ","Jazz Lounge Piano BGM"],["T2HdICk7_6M",4269,"ポジティブ・ジャズ","Golden Roast Jazz Club"]],
+[["Efr53DWH4kE",7200,"ゆったりした日のボサノバ","Jazz Alchemy Quartet"],["polizGfJ17Q",7200,"コーヒーショップのボサノバ","Relax Cafe Music"],["FharY6llwJ4",7200,"穏やかな朝のジャズ","Bossa Nova Nebula"],["xG41XaxyU-o",4275,"やわらかい朝のジャズ","Jazz Harmony Official"],["RyHg3l_BdUg",4391,"やわらかいエレガント・ジャズ","Americano Melody Jazz"]],
+[["GkqhHEAy1zw",7200,"ハッピーモーニング・カフェ","Cafe Music BGM channel"],["4NOBw0tSxps",7200,"コモ湖の朝カフェ","Soft Jazz Music"],["EJ8Rti-CRFY",5794,"やわらかい朝のボサノバ","Focus Mode Jazz"],["FHZfULZxlcA",4376,"スイート・モーニング・ジャズ","Moonbrew Café Jazz"],["SrET6QbSHTU",7200,"オフィスミュージック","Heartful Cafe Music"]],
+[["H72GbE0tuUA",7200,"エレガント・ボサノバ 2","Relax Music"],["oBgDzCTVt64",7200,"ジャズ・オフィス","Jazz For Soul"],["w4KXI6xtkkY",3645,"心やすらぐ冬の朝時間","Jazz & Bossa Café Music"],["yzlV5VVfjnE",7200,"朝のカフェ・ジャズ","Cafe Cozy Jazz"],["E4eff5_D6_U",4324,"エレガント・ジャズ","Creamyy Tones Music"]]],"g":[[["Kt7LGYWr5P8",7200,"ボサノバカフェ Bossa 118","Smooth Sound Café"],["MEmvk3ZSs0M",7200,"朝カフェのピアノ＆ギター","BGM channel"],["ShNJtUeKOLc",7200,"ボサ・カフェミュージック","Jazz Music DEA Channel"],["A6v2-os7SVw",5116,"耳から森林浴","Cafe Music Roots"],["nlEjegwaKx8",3091,"ギターとベースのボサノバ","Myriorama Duo"]],
+[["SzjwVtY5boo",7200,"癒しのボサノバギター","BGM channel"],["x7esTIq07_k",7200,"ブラジルのボサノバ","Relax-Planet"],["6KMy5Bazcg8",6416,"庭先で楽しむお茶とボサノヴァ","Natural Sonic"],["mrUxgVwEeVM",7200,"ボサノヴァ・ギター","Bossa Bliss"]],
+[["Y-JQ-RCyPpQ",7200,"ボサノバ＆ジャズ","Cafe Music BGM channel"],["flf0AX-cIAk",7200,"ボサノバカフェ Bossa 174","Smooth Sound Café"],["ARy8taX9Pek",5137,"カフェ・ド・ブラジル","Vinyl Tropical"],["9bAL8V27g2w",5745,"作業がはかどるボサノバ","CafeMomentum"],["YTpDlQvvT3Q",4237,"ハッピー・ジャズ","Golden Roast Jazz Club"]],
+[["MNwZ4WMxXYk",7200,"森カフェのジャズ＆ボサノバ","BGM channel"],["tmFnfnKMcPw",7200,"レストランのボサノバ","Joe E. Todd"],["JvQQzYF3lUo",3783,"フルートのボサノバ","ConcertPine BGM"],["svgoqsdYqx8",7200,"一日のはじまりのボサノバ","Morning Bossa Sounds"],["FFUoJJxcung",3643,"心地よいボサノバ","HummingBird Chillout music"]],
+[["gYi2Z-gCTB0",7200,"フルートのボサノバ・ジャズ","Mauro Senise"],["3y1fQy-axHg",7200,"ボサノバカフェ Bossa 328","Smooth Sound Café"],["wR__3bqwsRQ",7200,"トム・ジョビン名曲集","Guilherme Santini"],["WjPd-jWna6I",7200,"午後のジャズ＆ボサノバ","Heartful Cafe Music"]]]};
 const $=i=>document.getElementById(i),W='月火水木金',COL=['#a34a2c','#a83f52','#4d6a3a','#2f6472','#7a5a1e'],au=new Audio();
 const now=()=>new Date(Date.now()+(window.bgmShift||0)),stamp=()=>now().toDateString(),today=()=>{const w=now().getDay();return w>0&&w<6?w-1:0};
 let st={};try{st=JSON.parse(localStorage.bgmyt)||{}}catch{}
 if(st.date!=stamp()){st.pos={};st.date=stamp();delete st.day}
 let kind=st.kind||'p',day=st.day??today(),i=0,want=false,mode='',yt=null,ready=false,playing=false,bad=0,seen=stamp();
-const save=()=>{try{localStorage.bgmyt=JSON.stringify({...st,kind,vol:$('vol').value,auto:$('auto').checked})}catch{}};
+const save=()=>{try{localStorage.bgmyt=JSON.stringify({...st,kind,vol:$('vol').value,auto:$('auto').checked,talk:$('talk').checked})}catch{}};
 const list=()=>L[kind][day],cur=()=>list()[i],hm=s=>`${s/3600|0}:${String(s/60%60|0).padStart(2,'0')}`,icon=d=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
 $('ring').innerHTML=Array.from({length:72},(_,n)=>`<line x1="200" y1="3" x2="200" y2="13" transform="rotate(${n*5} 200 200)"/>`).join('');const leds=[...$('ring').children];
 $('days').innerHTML=[...W].map((w,n)=>`<button aria-label="${w}曜日" style="--d:${COL[n]}">${w}</button>`).join('');
@@ -132,7 +150,7 @@ function ui(){const v=cur(),on=want&&(playing||mode=='noon'||mode=='back');docum
  $('msg').textContent=mode=='end'?'17:00':mode=='back'?'12:45':mode?'お昼休み':v[2];$('sub').textContent=mode=='end'?'今日はここまで。おつかれさまでした':mode=='back'?'チャイムのあと、曲がはじまります':mode?'12:45にチャイムが鳴って再開します':v[3];
  $('list').replaceChildren(...list().map((x,n)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),t=document.createElement('time');s.textContent=x[2];t.textContent=hm(x[1]);b.className=n==i?'now':'';b.onclick=()=>{i=n;want=true;load()};b.append(s,t);li.append(b);return li}));meter()}
 function meter(){let p=0;try{p=playing?yt.getCurrentTime()/cur()[1]:(st.pos[cur()[0]]||0)/cur()[1]}catch{}$('armg').style.setProperty('--a',(p*15).toFixed(2)+'deg');leds.forEach((l,n)=>l.classList.toggle('lit',n/72<p))}
-const vol=()=>{const v=+$('vol').value;$('vn').textContent=v;au.volume=(v/100)**1.5;if(ready)yt.setVolume(v)};
+let part=0;const vol=()=>{const v=+$('vol').value;$('vn').textContent=v;$('vol').style.setProperty('--v',(v-5)/.95+'%');au.volume=(v/100)**1.5;if(ready)yt.setVolume(part?v*.15:v)};
 function load(){mode='';au.pause();if(!ready){ui();return}const o={videoId:cur()[0],startSeconds:Math.max(0,(st.pos[cur()[0]]||0)-2)};if(o.startSeconds>cur()[1]-30)o.startSeconds=0;vol();want?yt.loadVideoById(o):yt.cueVideoById(o);ui()}
 function pick(d){day=st.day=d;save();i=0;const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k;load()}
 function next(){i++;if(i>=list().length){i=0;list().forEach(v=>delete st.pos[v[0]])}load()}
@@ -140,7 +158,7 @@ function start(){want=true;if(mode){mode='';au.pause()}if(!ready)return ui();vol
 function halt(){want=false;mode='';au.pause();if(ready)yt.pauseVideo();playing=false;save();ui()}
 $('play').onclick=$('disc').onclick=()=>{if(mode=='rest')return start();if(want&&(playing||mode))return halt();if(seen!=stamp()){seen=st.date=stamp();st.pos={};delete st.day;want=true;return pick(today())}start()};
 $('next').onclick=()=>{want=true;next()};document.querySelectorAll('#days button').forEach((b,n)=>b.onclick=()=>pick(n));
-document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;save();pick(day)});$('vol').oninput=()=>{vol();save()};$('auto').onchange=save;
+document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;save();pick(day)});$('vol').oninput=()=>{vol();save()};$('auto').onchange=$('talk').onchange=save;
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()[0],playerVars:{playsinline:1,rel:0,start:Math.max(0,st.pos[cur()[0]]|0)},events:{
  onReady(){ready=true;vol();if(want)yt.playVideo();ui()},
  onStateChange(e){const s=e.data;if(s==1){bad=0;playing=true;want=true;if(mode){mode='';au.pause()}}else if(s==0){playing=false;st.pos[cur()[0]]=cur()[1];if(want)return next()}else if(s==2){playing=false;if(!busy&&!mode)want=false}ui()},
@@ -148,21 +166,24 @@ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('msg').textContent='YouTubeにつながりません';$('sub').textContent='会社の通信でYouTubeが止められていないか確認してください'};document.head.append(s)}
 // 時間割: 12:00 チャイム→休み（無音を流して待つ）→12:45 チャイム→再開→17:00 チャイム→終わり
 let last=0,busy=false;const sec=()=>{const d=now();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()};last=sec();
-const bell=()=>['c1','c2','c3','c4'].includes(st.bell)?st.bell:'c1';
+const bell=()=>['c1','c3'].includes(st.bell)?st.bell:'c1';
 const done=()=>{halt();vol();$('sub').textContent='17:00 今日はここまで。おつかれさまでした'};
-const file=(f,m)=>{mode=m;au.loop=m=='rest';au.src=`m/${f}.mp3`;vol();au.play().catch(()=>{if(m=='end'&&mode=='end')done()});ui()};
+let said=false;const VT={noon:'1200',back:'1245',end:'1700'},talk=()=>$('talk').checked;
+const file=(f,m)=>{said=false;mode=m;au.loop=m=='rest';au.src=`m/${f}.mp3`;vol();au.play().catch(()=>{if(m=='end'&&mode=='end')done()});ui()};
 const fade=async()=>{for(let v=+$('vol').value,n=10;n--;){yt.setVolume(v*n/10);await new Promise(r=>setTimeout(r,200))}yt.pauseVideo();playing=false};
 // 10:00〜10:05 コーヒー休憩: 曲は止めず、カップと小さな音で知らせる
-let cafe=false,trial=0;const cup=new Audio('m/coffee.mp3');cup.onended=cup.onpause=()=>vol();window.bgmCup=cup;
-const pour=()=>{cup.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready&&playing)yt.setVolume($('vol').value*.15);cup.play().catch(vol)};
-const cafeTick=t=>{const real=$('auto').checked&&t>=36000&&t<36300,on=real||Date.now()<trial;if(on&&!cafe&&real&&t<36060&&playing)pour();if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);$('cafe').innerHTML=on?'<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>':'';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
-$('cafetry').onclick=()=>{trial=Date.now()+9000;pour();cafeTick(sec());$('cafe').scrollIntoView({block:'nearest',behavior:'smooth'})};
-async function tick(){const t=sec(),p=last;last=t;cafeTick(t);if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(t%10==0)save();meter()}
+let cafe=false,trial=0;const cup=new Audio();window.bgmCup=cup;
+const over=()=>{part=0;vol()};
+// 曲を小さくして、チャイム→声の順に重ねる（曲は止めない）
+const call=k=>{part=1;cup.src=k=='1000'?'m/coffee.mp3':`m/${bell()}.mp3`;cup.onended=()=>{if(part==1&&talk()){part=2;cup.src=`m/v/${k}.mp3`;cup.play().catch(over)}else over()};cup.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);cup.play().catch(over)};
+const cafeTick=(t,p)=>{const auto=$('auto').checked,real=auto&&t>=36000&&t<36300,on=real||Date.now()<trial;if(auto&&playing)for(const [x,k]of[[36000,'1000'],[54000,'1500']])if(p<x&&t>=x&&t<x+60)call(k);if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);if(on)$('cafe').innerHTML='<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
+document.querySelectorAll('#try button').forEach(b=>b.onclick=()=>{tb.pause();call(b.dataset.t);trial=b.dataset.t=='1000'?Date.now()+10000:0;cafeTick(sec(),sec())});
+async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(want&&!busy&&st.pos[cur()[0]]>=cur()[1]){next();return}/* 2時間で別のチャンネルへ */if(t%10==0)save();meter()}
  if(busy||!want||!ready||!$('auto').checked||t<p)return;const at=x=>p<x&&t>=x;busy=true;
  try{if(at(61200)){await fade();await new Promise(r=>setTimeout(r,400));t-61200<120?file(bell(),'end'):done()}
  else if(at(45900)){if(playing)await fade();t-45900<120?file(bell(),'back'):start()}
  else if(at(43200)){await fade();t-43200<120?file(bell(),'noon'):file('rest','rest');await new Promise(r=>setTimeout(r,400))}}finally{busy=false}}
-au.onended=()=>{if(mode=='noon')file('rest','rest');else if(mode=='back')start();else if(mode=='end')done()};
+au.onended=()=>{if(VT[mode]&&!said&&talk()){const m=mode;said=true;au.src=`m/v/${VT[m]}.mp3`;au.play().catch(()=>au.onended());return}if(mode=='noon')file('rest','rest');else if(mode=='back')start();else if(mode=='end')done()};
 try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'])));w.onmessage=tick;w.onerror=()=>setInterval(tick,1000)}catch{setInterval(tick,1000)}
 addEventListener('beforeunload',e=>{save();if(want){e.preventDefault();e.returnValue=''}});
 // 光の輪: 流れているあいだ、レコードからゆっくり広がる
@@ -172,9 +193,9 @@ function wave(t){requestAnimationFrame(wave);if(t-lt<33||document.hidden)return;
  g.strokeStyle=`rgba(255,226,160,${a*.35})`;g.lineWidth=w*.016;g.stroke();g.strokeStyle=`rgba(255,250,232,${a*.95})`;g.lineWidth=w*.0034;g.stroke()}
  for(let n=0;n<26;n++){const q=(ph*.05+n*.381)%1,h=n*2.4+ph*.08,r=R*(.35+q*.95),a=Math.sin(q*Math.PI)*amp*(.5+.5*Math.sin(ph*2+n));g.fillStyle=`rgba(255,240,196,${a})`;g.beginPath();g.arc(c+Math.cos(h)*r,c+Math.sin(h)*r,w*.0042,0,7);g.fill()}}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(wave);
-$('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('auto').checked=st.auto!==false;{const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;$('tap').onclick=()=>$('play').click();
+$('vol').value=st.vol||50;$('vn').textContent=$('vol').value;$('vol').style.setProperty('--v',($('vol').value-5)/.95+'%');$('auto').checked=st.auto!==false;$('talk').checked=st.talk!==false;{const k=list().findIndex(v=>(st.pos[v[0]]||0)<v[1]-30);if(k>0)i=k}ui();window.bgmAudio=au;$('tap').onclick=()=>$('play').click();
 window.bgmState=()=>{let p=0;try{p=(st.pos[cur()[0]]||0)/cur()[1]}catch{}return{playing,cafe,day,color:COL[day],p:Math.min(1,p)}};
 // 試し鳴らし（曲はそのあいだ小さくする）
-const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
+const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 }</script>
 <script type="module" src="scene.js"></script></body></html>

@@ -3,7 +3,7 @@ import * as T from 'three';
 import {RoomEnvironment} from './lib/RoomEnvironment.js';
 import {RoundedBoxGeometry as RB} from './lib/RoundedBoxGeometry.js';
 const stage=document.getElementById('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const R=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});stage.prepend(R.domElement);
+const R=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});const room=document.createElement('div');room.id='room';room.append(R.domElement);document.body.prepend(room);
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 const S=new T.Scene();S.background=new T.Color('#e8c491');S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
 const cam=new T.PerspectiveCamera(30,1.6,.05,60);
@@ -14,8 +14,8 @@ const gold=M('#d9a55c',{metalness:1,roughness:.24}),steel=M('#d8d4cb',{metalness
 const acryl=(c='#ffffff',o=.36)=>P(c,{transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.5});
 // 部屋: 壁・木の机・窓からの日差し
 add(new T.PlaneGeometry(40,18),M('#e8bf87',{roughness:.95}),0,6,-5.2,S,0);
-const wood=canvas(1024,1024,(g,w,h)=>{g.fillStyle='#d3a673';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){const y=Math.random()*h,a=Math.random();g.strokeStyle=a<.5?`rgba(134,84,44,${.05+a*.13})`:`rgba(255,226,180,${.04+a*.07})`;g.lineWidth=.6+Math.random()*2.6;g.beginPath();for(let x=0;x<=w;x+=64)g.lineTo(x,y+Math.sin(x/170+i)*3.5);g.stroke()}});wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(2.4,1);
-const desk=add(new T.PlaneGeometry(30,11),M('#ffffff',{map:wood,roughness:.42}),0,0,-.2,S,0);desk.rotation.x=-Math.PI/2;
+const wood=canvas(2048,2048,(g,w,h)=>{g.scale(2,2);w=h=1024;g.fillStyle='#d3a673';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){const y=Math.random()*h,a=Math.random();g.strokeStyle=a<.5?`rgba(134,84,44,${.05+a*.13})`:`rgba(255,226,180,${.04+a*.07})`;g.lineWidth=.6+Math.random()*2.6;g.beginPath();for(let x=0;x<=w;x+=64)g.lineTo(x,y+Math.sin(x/170+i)*3.5);g.stroke()}});wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(2.4,1.5);
+const desk=add(new T.PlaneGeometry(30,17),M('#ffffff',{map:wood,roughness:.42}),0,0,2.8,S,0);desk.rotation.x=-Math.PI/2;
 S.add(new T.HemisphereLight('#ffe9c8','#b9793f',.55));
 const sun=new T.DirectionalLight('#ffc67c',4.6);sun.position.set(-7,7.5,8.5);sun.target.position.set(.6,.6,-1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:26});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=5;S.add(sun,sun.target);
 {const no=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),w=new T.Group();w.position.copy(sun.position).lerp(sun.target.position,.24);w.lookAt(sun.position);S.add(w);
@@ -79,8 +79,8 @@ const wideP=V(-.5,4.0,9.6),wideL=V(.95,.95,-.7);
 const nW=V(.95,.9,1.25),PA=[V(2.0,1.35,3.5),V(1.75,1.22,2.9),V(2.9,1.75,2.9),V(3.6,2.15,2.7),V(3.45,1.35,2.6),V(2.0,2.4,5.2),wideP],LA=[nW,nW,V(3.4,1.7,-1.2),V(4.2,1.8,-1.6),V(3.95,.85,-1),V(1.5,1,-.6),wideL];
 const cp=new T.CatmullRomCurve3(PA,false,'centripetal'),cl=new T.CatmullRomCurve3(LA,false,'catmullrom',.4),TOUR=22,ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 let tour=-1,was=false,still=true,lastT=0,el=0,spin=0,pw=0,ar=2.45,lift=1,lv=0,sinceTour=0;const look=wideL.clone(),pos=wideP.clone();
-function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;const H=2*Math.atan(Math.tan(T.MathUtils.degToRad(15))*1.78);cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(H/2)/Math.min(cam.aspect,2.3)));cam.updateProjectionMatrix();still=true}
-new ResizeObserver(size).observe(stage);size();
+function size(){const w=innerWidth,h=stage.clientHeight||innerHeight*.66,H0=Math.max(innerHeight,h);R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,H0,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,0,w,H0);const H=2*Math.atan(Math.tan(T.MathUtils.degToRad(15))*1.78);cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(H/2)/Math.min(cam.aspect,2.3)));cam.updateProjectionMatrix();still=true}
+new ResizeObserver(size).observe(stage);addEventListener('resize',size);size();
 function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);el+=dt;pw+=((s.playing?1:0)-pw)*Math.min(1,dt*1.6);
  if(s.playing&&!was&&!calm){tour=0}if(!s.playing&&was)tour=-1;was=s.playing;
  if(s.cafe||cs>.001){const o=cs;cs+=((s.cafe?1:0)-cs)*Math.min(1,dt*3);cup.visible=cs>.01;cup.scale.setScalar(Math.max(.001,cs)*1.25);if(Math.abs(o-cs)>.0005)still=true;steam.forEach((p,i)=>{const q=(el*.16+i/16)%1,z=.16+q*.34;p.position.set(Math.sin(q*5+el*.6+(i%2)*2)*.1*(.3+q)+(i%2?.09:-.09),.6+q*1.25,0);p.scale.set(z,z*1.35,1);p.material.opacity=Math.sin(q*Math.PI)*.62*cs})}
@@ -100,6 +100,6 @@ function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);e
  else{sinceTour+=dt;const a=calm?0:el*.07,tx=wideP.x+Math.sin(a)*1.5,ty=wideP.y+Math.sin(a*.7)*.35,tz=wideP.z-(1-Math.cos(a*.6))*.8,f=Math.min(1,dt*.9);pos.lerp(V(tx,ty,tz),f);look.lerp(wideL,f);if(s.playing&&!calm&&sinceTour>180)tour=0}
  cam.position.copy(pos);cam.lookAt(look);if(still){R.shadowMap.needsUpdate=true;still=false}R.render(S,cam)}
 function loop(t){requestAnimationFrame(loop);const b0=window.bgmState(),busy=b0.playing||b0.cafe||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt)}
-R.domElement.addEventListener('webglcontextlost',()=>document.body.classList.remove('gl'));
+R.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('gl');room.remove()});
 window.bgmSceneTest={go(t,n=1){tour=t;for(let i=0;i<n;i++)draw(.05)},wide(n){tour=-1;pos.copy(wideP);look.copy(wideL);for(let i=0;i<n;i++)draw(.05)},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles})};
 await Promise.all([document.fonts.load('700 100px "Zen Kaku Gothic New"',W),document.fonts.load('500 86px Jost','BOSSANOVA')]).catch(()=>{});document.body.classList.add('gl');size();requestAnimationFrame(loop);
