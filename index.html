@@ -248,7 +248,7 @@ const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('
 }</script>
 <script>
 // 新しい版が出ていたら、曲が止まっている時だけ自動で読み直す
-const VER='e996de23';async function fresher(){try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER&&!want&&!location.search.includes(v))location.replace('?v='+v)}catch{}}
+const VER='26bb4fae';async function fresher(){try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER&&!want&&!location.search.includes(v))location.replace('?v='+v)}catch{}}
 fresher();setInterval(fresher,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 </script>
-<script type="module" src="scene.js?v=e996de23"></script></body></html>
+<script type="module" src="scene.js?v=26bb4fae"></script></body></html>
