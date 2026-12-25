@@ -85,13 +85,18 @@ const SEG=150,waves=[];for(let k=0;k<4;k++)for(const wide of[0,1]){const g=new T
 const DN=150,dg=new T.BufferGeometry(),dp=new Float32Array(DN*3),ds=[];for(let i=0;i<DN;i++)ds.push([Math.random()*10-4.5,Math.random()*4,Math.random()*5-3,Math.random()*6.3]);dg.setAttribute('position',new T.BufferAttribute(dp,3));
 const dust=new T.Points(dg,new T.PointsMaterial({size:.045,map:canvas(32,32,g=>{const q=g.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'rgba(255,252,235,1)');q.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=q;g.fillRect(0,0,32,32)}),transparent:true,depthWrite:false,opacity:.8}));S.add(dust);
 // ---- 曜日の色と漢字
-// ---- 壁の時計（本当の時刻で動く）
-const clock=new T.Group(),hands=[];clock.position.set(-.13,1.6,-5.1);clock.scale.setScalar(.92);S.add(clock);
-{const R=.86,rim=M('#b9834f',{roughness:.45}),dark=M('#3b2a1f',{roughness:.5}),body=add(cyl(R,R,.12,96),rim,0,0,0,clock);body.rotation.x=Math.PI/2;add(new T.TorusGeometry(R-.02,.05,20,96),rim,0,0,.07,clock);
+// ---- 置き時計（本当の時刻で動く）
+const clock=new T.Group(),hands=[];clock.position.set(-.24,1.36,-3.1);clock.scale.setScalar(.75);clock.rotation.set(-.1,-.06,0);S.add(clock);
+{const R=.86,rim=M('#b9834f',{roughness:.45}),dark=M('#3b2a1f',{roughness:.5}),body=add(cyl(R,R*.94,.42,96),rim,0,0,-.15,clock);body.rotation.x=Math.PI/2;add(new T.TorusGeometry(R-.02,.05,20,96),rim,0,0,.07,clock);
  const dial=canvas(1024,1024,(g,w)=>{g.fillStyle='#fdf6e8';g.fillRect(0,0,w,w);g.translate(512,512);g.fillStyle=g.strokeStyle='#3b2a1f';g.lineCap='round';for(let i=0;i<60;i++){g.save();g.rotate(i*Math.PI/30);g.lineWidth=i%5?4:12;g.globalAlpha=i%5?.45:1;g.beginPath();g.moveTo(0,-466);g.lineTo(0,i%5?-448:-428);g.stroke();g.restore()}g.font='500 112px Jost,"Zen Kaku Gothic New",sans-serif';g.textAlign='center';g.textBaseline='middle';for(let h=1;h<13;h++){const a=h*Math.PI/6;g.fillText(h,Math.sin(a)*346,-Math.cos(a)*346+6)}});
  add(new T.CircleGeometry(R-.05,96),new T.MeshStandardMaterial({map:dial,roughness:.7}),0,0,.075,clock,0);
  for(const [w,l,t,m,z]of[[.062,.42,.1,dark,.1],[.042,.62,.12,dark,.115],[.014,.66,.18,M('#c2562f',{roughness:.5}),.13]]){const h=new T.Group();h.position.z=z;add(new RB(w,l+t,.012,3,Math.min(w,.012)*.45),m,0,(l-t)/2,0,h,0);clock.add(h);hands.push(h)}
+ // 金の足とつまみ
+ for(const x of[-1,1]){const f=add(cyl(.062,.04,.42,24),gold,x*.56,-.88,-.1,clock);f.rotation.z=x*.42;add(new T.SphereGeometry(.058,20,14),gold,x*.645,-1.075,-.1,clock)}
+ {const f=add(cyl(.045,.035,.62,20),gold,0,-.85,-.46,clock);f.rotation.x=.42;add(cyl(.05,.05,.1,24),gold,0,R+.05,-.12,clock);const o=add(new T.TorusGeometry(.13,.028,14,48),gold,0,R+.2,-.12,clock)}
  const cap=add(cyl(.045,.045,.03,32),M('#c2562f',{roughness:.4}),0,0,.14,clock,0);cap.rotation.x=Math.PI/2}
+// 時計の下に重ねた本
+for(const [y,h,w,c,a]of[[0,.3,1.5,'#6f8583',.05],[.3,.24,1.34,'#c98f6b',-.07]]){const b=new T.Group();b.position.set(-.24,y,-3.12);b.rotation.y=a;S.add(b);const m=M(c,{roughness:.75});for(const k of[.02,h-.02])add(new RB(w,.036,1.0,2,.012),m,0,k,0,b);add(new RB(w,h,.05,3,.018),m,0,h/2,.49,b);add(new T.BoxGeometry(w-.08,h-.07,.92),M('#f6ead2',{roughness:.9}),0,h/2,-.01,b)}
 function tellTime(){const d=new Date(Date.now()+(window.bgmShift||0)),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;[h/12,m/60,s/60].forEach((v,i)=>hands[i].rotation.z=-v*Math.PI*2)}
 let day=-1;
 // ジャケット: 文字は入れない。曜日の色で描く
