@@ -94,7 +94,7 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 #bells{display:grid;gap:8px}#bells p{margin:0;font-size:14px;color:var(--sub)}
 #try{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#try button{min-height:44px;border:0;border-left:1px solid var(--line);background:none;font:400 16px Jost,sans-serif;color:var(--ink);cursor:pointer}#try button:first-child{border-left:0}#try button:hover{color:var(--c)}
 .note{font-size:12.5px;color:var(--sub)}
-#cafe{position:absolute;z-index:3;left:50%;top:18px;transform:translate(-50%,-110px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:18px;padding:14px 28px;color:var(--ink);font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
+#cafe{position:absolute;z-index:3;left:60%;top:18px;transform:translate(-50%,-110px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:18px;padding:14px 28px;color:var(--ink);font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
 #cafe.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 #cafe b{font:300 54px/1 Jost,sans-serif;letter-spacing:-.02em}#cafe small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
 @media(max-width:940px){.gl #stage,.wait #stage{height:max(300px,calc(100vh - 510px))}#bar{flex-direction:column;align-items:center}#tv,#dock{width:100%;max-width:560px;flex:none}#dock{height:auto;gap:12px;padding:16px 16px 6px}#opt{position:static;width:100%;max-width:560px;max-height:none;margin:16px auto 0}}
@@ -247,9 +247,9 @@ window.bgmState=()=>{let p=0;try{const v=cur();p=(posOf(v)-from(v))/(v[1]-from(v
 const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('#bells [data-b]').forEach((b,n,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==bell()));mark();b.onclick=()=>{cup.pause();vo.pause();part=0;st.bell=b.dataset.b;save();mark();tb.src=`m/${bell()}.mp3`;tb.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);tb.play().catch(vol)}});window.bgmBell=tb;
 
 // 新しい版が出ていたら、止まっている時は自動で読み直す。流れている時は「新しくする」ボタンを出す
-const VER='0fbd55e3';let checking=false;
+const VER='01f07a5d';let checking=false;
 const renew=()=>{save();going=true;location.pathname&&location.search?location.replace(location.pathname):location.reload()};
 async function fresher(){if(checking||going)return;checking=true;try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER){/* 新しいページが本当に届くのを確かめてから（ブラウザの控えも入れ替わる） */const h=await(await fetch(location.pathname,{cache:'reload'})).text();if(h.includes("VER='"+v+"'")){if(want){$('upd').hidden=false;$('ver').hidden=true}else renew()}}}catch{}checking=false}
-$('upd').onclick=renew;window.bgmFresh=fresher;window.bgmVer=VER;const NO='25（12/25）';$('ver').textContent='バージョン '+NO;fresher();setInterval(fresher,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+$('upd').onclick=renew;window.bgmFresh=fresher;window.bgmVer=VER;const NO='26（12/25）';$('ver').textContent='バージョン '+NO;fresher();setInterval(fresher,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 }</script>
-<script type="module" src="scene.js?v=0fbd55e3"></script></body></html>
+<script type="module" src="scene.js?v=01f07a5d"></script></body></html>

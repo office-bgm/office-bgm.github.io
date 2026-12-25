@@ -85,6 +85,14 @@ const SEG=150,waves=[];for(let k=0;k<4;k++)for(const wide of[0,1]){const g=new T
 const DN=150,dg=new T.BufferGeometry(),dp=new Float32Array(DN*3),ds=[];for(let i=0;i<DN;i++)ds.push([Math.random()*10-4.5,Math.random()*4,Math.random()*5-3,Math.random()*6.3]);dg.setAttribute('position',new T.BufferAttribute(dp,3));
 const dust=new T.Points(dg,new T.PointsMaterial({size:.045,map:canvas(32,32,g=>{const q=g.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'rgba(255,252,235,1)');q.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=q;g.fillRect(0,0,32,32)}),transparent:true,depthWrite:false,opacity:.8}));S.add(dust);
 // ---- 曜日の色と漢字
+// ---- 壁の時計（本当の時刻で動く）
+const clock=new T.Group(),hands=[];clock.position.set(-.13,1.6,-5.1);clock.scale.setScalar(.92);S.add(clock);
+{const R=.86,rim=M('#b9834f',{roughness:.45}),dark=M('#3b2a1f',{roughness:.5}),body=add(cyl(R,R,.12,96),rim,0,0,0,clock);body.rotation.x=Math.PI/2;add(new T.TorusGeometry(R-.02,.05,20,96),rim,0,0,.07,clock);
+ const dial=canvas(1024,1024,(g,w)=>{g.fillStyle='#fdf6e8';g.fillRect(0,0,w,w);g.translate(512,512);g.fillStyle=g.strokeStyle='#3b2a1f';g.lineCap='round';for(let i=0;i<60;i++){g.save();g.rotate(i*Math.PI/30);g.lineWidth=i%5?4:12;g.globalAlpha=i%5?.45:1;g.beginPath();g.moveTo(0,-466);g.lineTo(0,i%5?-448:-428);g.stroke();g.restore()}g.font='500 112px Jost,"Zen Kaku Gothic New",sans-serif';g.textAlign='center';g.textBaseline='middle';for(let h=1;h<13;h++){const a=h*Math.PI/6;g.fillText(h,Math.sin(a)*346,-Math.cos(a)*346+6)}});
+ add(new T.CircleGeometry(R-.05,96),new T.MeshStandardMaterial({map:dial,roughness:.7}),0,0,.075,clock,0);
+ for(const [w,l,t,m,z]of[[.062,.42,.1,dark,.1],[.042,.62,.12,dark,.115],[.014,.66,.18,M('#c2562f',{roughness:.5}),.13]]){const h=new T.Group();h.position.z=z;add(new RB(w,l+t,.012,3,Math.min(w,.012)*.45),m,0,(l-t)/2,0,h,0);clock.add(h);hands.push(h)}
+ const cap=add(cyl(.045,.045,.03,32),M('#c2562f',{roughness:.4}),0,0,.14,clock,0);cap.rotation.x=Math.PI/2}
+function tellTime(){const d=new Date(Date.now()+(window.bgmShift||0)),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;[h/12,m/60,s/60].forEach((v,i)=>hands[i].rotation.z=-v*Math.PI*2)}
 let day=-1;
 // ジャケット: 文字は入れない。曜日の色で描く
 const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString(),lin=(g,x0,y0,x1,y1,st)=>{const q=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>q.addColorStop(o,c));return q},rng=n=>()=>(n=(n*16807)%2147483647)/2147483647,soft=(g,b,f)=>{g.save();g.filter=`blur(${b}px)`;f();g.restore()};
@@ -121,7 +129,7 @@ const cp=new T.CatmullRomCurve3(PA,false,'centripetal'),cl=new T.CatmullRomCurve
 let tour=-1,was=false,still=true,lastT=0,el=0,spin=0,pw=0,ar=2.45,lift=1,lv=0,sinceTour=0;const look=wideL.clone(),pos=wideP.clone();
 function size(){const w=innerWidth,h=stage.clientHeight||innerHeight*.66,H0=Math.max(innerHeight,h);R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,H0,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,0,w,H0);const H=2*Math.atan(Math.tan(T.MathUtils.degToRad(15))*1.78);cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(H/2)/Math.min(cam.aspect,2.3)));cam.updateProjectionMatrix();still=true}
 new ResizeObserver(size).observe(stage);addEventListener('resize',size);size();
-function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);el+=dt;pw+=((s.playing?1:0)-pw)*Math.min(1,dt*1.6);
+function draw(dt){tellTime();const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);el+=dt;pw+=((s.playing?1:0)-pw)*Math.min(1,dt*1.6);
  if(s.playing&&!was&&!calm){tour=0}if(!s.playing&&was)tour=-1;was=s.playing;
  {const o=cs;cs+=(1-cs)*Math.min(1,dt*3);cup.visible=cs>.01;cup.scale.setScalar(Math.max(.001,cs)*1.25);if(Math.abs(o-cs)>.0005)still=true;steam.forEach((p,i)=>{const q=(el*.16+i/16)%1,z=.2+q*.42;p.position.set(Math.sin(q*6+el*.6+(i%2)*2)*.13*(.3+q)+(i%2?.1:-.1),.6+q*1.35,0);p.scale.set(z*.8,z*1.7,1);p.material.opacity=Math.sin(q*Math.PI)*.6*cs})}
  // 腕は盤の上へ動いてから下りる
@@ -143,4 +151,4 @@ function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);e
 function loop(t){requestAnimationFrame(loop);const b0=window.bgmState(),busy=b0.playing||b0.cafe||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt);if(!room.className)room.className='on'}
 R.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('gl','wait');room.remove()});
 window.bgmSceneTest={go(t,n=1){tour=t;for(let i=0;i<n;i++)draw(.05)},wide(n){tour=-1;pos.copy(wideP);look.copy(wideL);for(let i=0;i<n;i++)draw(.05)},flat(){S.updateMatrixWorld(true);const o=[];S.traverse(m=>{if(!m.isMesh||m==desk)return;const b=new T.Box3().setFromObject(m);if(Math.abs(b.min.y)<.012)o.push([m.geometry.type,b.min.y.toFixed(4),m.material.side??'-',m.material.transparent,b.min.x.toFixed(1),b.min.z.toFixed(1)].join(' '))});return o},skip(t){tour=-1;pw=window.bgmState().playing?1:0;el+=t;pos.copy(wideP);look.copy(wideL);cs=1;draw(.05);draw(.05)},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles})};
-document.body.classList.add('gl');size();requestAnimationFrame(loop);
+await document.fonts.load('500 112px Jost','0123456789').catch(()=>{});document.body.classList.add('gl');size();requestAnimationFrame(loop);
