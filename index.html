@@ -86,7 +86,7 @@ body{background:linear-gradient(#e8c491,#d9b07c)}
 .chk input::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff,#f6e7cd);box-shadow:0 3px 6px -1px #4a260a80;transition:transform .25s}
 .chk input:checked{background:linear-gradient(90deg,#c9985a,var(--gold))}.chk input:checked::after{transform:translateX(19px)}
 #bells{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}#bells p{margin:0;font-size:14px;color:var(--sub)}
-#try{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#try button{min-height:44px;border:0;border-left:1px solid var(--line);background:none;font:400 16px Jost,sans-serif;color:var(--ink);cursor:pointer}#try button:first-child{border-left:0}#try button:hover{color:var(--c)}
+#try{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#try button{min-height:44px;border:0;border-left:1px solid var(--line);background:none;font:400 16px Jost,sans-serif;color:var(--ink);cursor:pointer}#try button:first-child{border-left:0}#try button:hover{color:var(--c)}
 /* 再生・次へ */
 .gl .k,.k{border:0}.gl #play{color:#fff;background:radial-gradient(circle at 32% 20%,#ffffff8c,#fff0 46%),linear-gradient(155deg,color-mix(in srgb,var(--c) 78%,#ffd9a8),var(--c) 60%,color-mix(in srgb,var(--c) 80%,#200a00));box-shadow:inset 0 0 0 1px #ffffff4d,inset 0 -8px 14px -8px #ffffff59,0 16px 28px -10px #3a1600cc}
 .gl #next{color:var(--ink);background:linear-gradient(155deg,#fffaf2cc,#fff4e280);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px #ffffffa6,0 12px 22px -10px #3a1600a6}
@@ -118,8 +118,8 @@ body{background:linear-gradient(#e8c491,#d9b07c)}
 <div id="ctl"><div id="days"></div>
 <div id="kind" role="group" aria-label="曲の種類"><button data-k="p">ピアノ中心</button><button data-k="g">ギター＆ピアノ</button></div>
 <div class="set"><label><span id="vh">音量<output id="vn" for="vol">50</output></span><input id="vol" type="range" min="5" max="100" value="50"></label>
-<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・15時・17時に鳴ります</small></span></label></div>
-<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1500">15:00</button><button data-t="1700">17:00</button></div></div>
+<label class="chk"><input id="auto" type="checkbox" checked><span>チャイムと時間割<small>10時・12時・12:45・17時に鳴ります</small></span></label></div>
+<div id="bells" role="group" aria-label="チャイムの音"><p>チャイムの音</p><div id="bellset"><button data-b="c1">ハープ</button><button data-b="c3">カリンバ</button></div><label class="chk"><input id="talk" type="checkbox" checked><span>時刻を声で知らせる</span></label><p>ためしに聴く</p><div id="try"><button data-t="1000">10:00</button><button data-t="1200">12:00</button><button data-t="1245">12:45</button><button data-t="1700">17:00</button></div></div>
 </div></div>
 <p class="note">朝に再生を押して、このページを開いたままにしてください。曲はYouTubeの動画をそのまま流しています。広告が出ることがあります。止めたところは覚えていて、その日のうちは続きから始まります。</p>
 </main>
@@ -176,7 +176,7 @@ let cafe=false,trial=0;const cup=new Audio();window.bgmCup=cup;
 const over=()=>{part=0;vol()};
 // 曲を小さくして、チャイム→声の順に重ねる（曲は止めない）
 const call=k=>{part=1;cup.src=k=='1000'?'m/coffee.mp3':`m/${bell()}.mp3`;cup.onended=()=>{if(part==1&&talk()){part=2;cup.src=`m/v/${k}.mp3`;cup.play().catch(over)}else over()};cup.volume=Math.max(.2,($('vol').value/100)**1.5);if(ready)yt.setVolume($('vol').value*.15);cup.play().catch(over)};
-const cafeTick=(t,p)=>{const auto=$('auto').checked,real=auto&&t>=36000&&t<36300,on=real||Date.now()<trial;if(auto&&playing)for(const [x,k]of[[36000,'1000'],[54000,'1500']])if(p<x&&t>=x&&t<x+60)call(k);if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);if(on)$('cafe').innerHTML='<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
+const cafeTick=(t,p)=>{const auto=$('auto').checked,real=auto&&t>=36000&&t<36300,on=real||Date.now()<trial;if(auto&&playing)for(const [x,k]of[[36000,'1000']])if(p<x&&t>=x&&t<x+60)call(k);if(on!=cafe){cafe=on;$('cafe').classList.toggle('on',on);if(on)$('cafe').innerHTML='<b>10:00</b><span>コーヒー休憩<small>10:05まで</small></span>';document.title=on?'☕ 10:00 コーヒー休憩':'BGM'}};
 document.querySelectorAll('#try button').forEach(b=>b.onclick=()=>{tb.pause();call(b.dataset.t);trial=b.dataset.t=='1000'?Date.now()+10000:0;cafeTick(sec(),sec())});
 async function tick(){const t=sec(),p=last;last=t;cafeTick(t,p);if(playing){try{st.pos[cur()[0]]=yt.getCurrentTime()}catch{}if(want&&!busy&&st.pos[cur()[0]]>=cur()[1]){next();return}/* 2時間で別のチャンネルへ */if(t%10==0)save();meter()}
  if(busy||!want||!ready||!$('auto').checked||t<p)return;const at=x=>p<x&&t>=x;busy=true;
