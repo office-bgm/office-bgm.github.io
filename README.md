@@ -14,3 +14,4 @@ https://office-bgm.github.io/
 - 動画はYouTubeの埋め込み再生です。このリポジトリに曲のデータは入れていません。
 - `m/chime.mp3` は自作のチャイム、`m/rest.mp3` は昼休み用の無音です。
 - 自作の曲を流す前のページは `old.html`、作ったプログラムは `make/` に残しています。
+- `scene.js` は3Dの部屋です。`lib/` に [three.js](https://threejs.org/)（MITライセンス）を入れています。3Dを使えない端末では、平らなプレーヤーの絵になります。

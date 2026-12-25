@@ -1,0 +1,100 @@
+// 3Dの部屋: アクリルのレコードプレーヤー、真空管アンプ、ジャケット。index.html の bgmState() を見て動く
+import * as T from 'three';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+import {RoundedBoxGeometry as RB} from './lib/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});stage.prepend(R.domElement);
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+const S=new T.Scene();S.background=new T.Color('#e8c491');S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+const cam=new T.PerspectiveCamera(30,1.6,.05,60);
+const V=(x,y,z)=>new T.Vector3(x,y,z),M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,...o}),P=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.12,clearcoat:1,clearcoatRoughness:.08,...o});
+const add=(g,m,x=0,y=0,z=0,p=S,sh=1)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;o.receiveShadow=true;p.add(o);return o},cyl=(a,b,h,n=64)=>new T.CylinderGeometry(a,b,h,n);
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const gold=M('#d9a55c',{metalness:1,roughness:.24}),steel=M('#d8d4cb',{metalness:1,roughness:.28});
+const acryl=(c='#ffffff',o=.36)=>P(c,{transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.5});
+// 部屋: 壁・木の机・窓からの日差し
+add(new T.PlaneGeometry(40,18),M('#e8bf87',{roughness:.95}),0,6,-5.2,S,0);
+const wood=canvas(1024,1024,(g,w,h)=>{g.fillStyle='#d3a673';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){const y=Math.random()*h,a=Math.random();g.strokeStyle=a<.5?`rgba(134,84,44,${.05+a*.13})`:`rgba(255,226,180,${.04+a*.07})`;g.lineWidth=.6+Math.random()*2.6;g.beginPath();for(let x=0;x<=w;x+=64)g.lineTo(x,y+Math.sin(x/170+i)*3.5);g.stroke()}});wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(2.4,1);
+const desk=add(new T.PlaneGeometry(30,11),M('#ffffff',{map:wood,roughness:.42}),0,0,-.2,S,0);desk.rotation.x=-Math.PI/2;
+S.add(new T.HemisphereLight('#ffe9c8','#b9793f',.55));
+const sun=new T.DirectionalLight('#ffc67c',4.6);sun.position.set(-7,7.5,8.5);sun.target.position.set(.6,.6,-1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:1,far:26});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=5;S.add(sun,sun.target);
+{const no=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),w=new T.Group();w.position.copy(sun.position).lerp(sun.target.position,.24);w.lookAt(sun.position);S.add(w);
+ for(const x of[-5.4,-1.9,1.6,5.1])add(new T.BoxGeometry(.2,14,.1),no,x,0,0,w);for(const y of[-3.4,.4,4.2])add(new T.BoxGeometry(16,.2,.1),no,0,y,0,w)}
+// ---- プレーヤー
+const deck=new T.Group();deck.position.set(-.35,0,.25);S.add(deck);
+add(new RB(5.3,.42,4.2,6,.14),acryl('#ffffff',.42),.35,.46,0,deck);
+const tint=add(new RB(5.0,.05,3.9,4,.02),P('#a34a2c',{transparent:true,opacity:.5}),.35,.33,0,deck);
+for(const x of[-1.9,2.6])for(const z of[-1.65,1.65])add(cyl(.2,.24,.24,32),gold,x,.12,z,deck);
+const C=V(-.5,0,0),top=.67;
+add(cyl(1.93,1.93,.13,96),P('#fbf7ee',{roughness:.2}),C.x,top+.07,0,deck);
+{const d=new T.InstancedMesh(new T.SphereGeometry(.021,8,6),gold,192),m=new T.Matrix4();for(let i=0;i<192;i++){const a=(i>>1)/96*Math.PI*2+(i%2)*.0327,r=1.934;m.setPosition(C.x+Math.cos(a)*r,top+.045+(i%2)*.05,Math.sin(a)*r);d.setMatrixAt(i,m)}deck.add(d)}
+const groove=canvas(1024,1024,(g,w)=>{g.fillStyle='#fff';g.fillRect(0,0,w,w);for(let r=180;r<506;r+=2.1){g.strokeStyle=`rgba(40,20,10,${.1+.16*Math.random()})`;g.lineWidth=1;g.beginPath();g.arc(512,512,r,0,7);g.stroke()}for(const r of[182,262,348,430,500]){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=4;g.beginPath();g.arc(512,512,r,0,7);g.stroke()}const q=g.createConicGradient(0,512,512);for(const [a,c]of[[0,'rgba(255,255,255,.2)'],[.2,'rgba(0,0,0,0)'],[.5,'rgba(60,25,10,.16)'],[.75,'rgba(0,0,0,0)'],[1,'rgba(255,255,255,.2)']])q.addColorStop(a,c);g.fillStyle=q;g.fillRect(0,0,w,w)});
+const ry=top+.165,vinyl=P('#a34a2c',{map:groove,transparent:true,opacity:.96,roughness:.38,clearcoat:.22,clearcoatRoughness:.3,envMapIntensity:.45}),side=P('#a34a2c',{transparent:true,opacity:.75});
+const disc=add(cyl(1.8,1.8,.045,128),[side,vinyl,vinyl],C.x,ry,0,deck);
+const top2=ry+.0235,shine=add(new T.CircleGeometry(1.78,96),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvas(512,512,(g)=>{const q=g.createConicGradient(.5,256,256);for(const [a,o]of[[0,0],[.06,.42],[.13,0],[.48,0],[.56,.34],[.63,0],[1,0]])q.addColorStop(a,`rgba(255,246,226,${o})`);g.fillStyle=q;g.fillRect(0,0,512,512)})}),C.x,top2+.002,0,deck,0);shine.rotation.x=-Math.PI/2;
+const labelM=M('#fff',{roughness:.7}),label=add(new T.CircleGeometry(.6,64),labelM,C.x,top2+.005,0,deck,0);label.rotation.x=-Math.PI/2;
+add(cyl(.035,.035,.16,24),steel,C.x,top2+.07,0,deck);
+// 腕: 針が盤のどの半径にあるかから角度を決める
+const piv=V(2.05,0,-1.4),L=2.75,dx=C.x-piv.x,dz=C.z-piv.z,D=Math.hypot(dx,dz),phi=r=>Math.atan2(dz,dx)-Math.acos((D*D+L*L-r*r)/(2*D*L));
+add(cyl(.42,.46,.12,48),gold,piv.x,top+.06,piv.z,deck);add(cyl(.17,.2,.42,40),gold,piv.x,top+.3,piv.z,deck);
+const arm=new T.Group();arm.position.set(piv.x,top+.47,piv.z);arm.rotation.order='YZX';deck.add(arm);
+const tube=new T.TubeGeometry(new T.CatmullRomCurve3([V(-.55,0,0),V(.4,.02,0),V(1.3,.02,.1),V(2.05,-.02,.06),V(2.42,-.06,-.03)]),64,.036,14);add(tube,gold,0,0,0,arm);
+{const w=add(cyl(.17,.17,.34,40),steel,-.68,0,0,arm);w.rotation.z=Math.PI/2;const y=add(cyl(.12,.12,.3,32),gold,0,0,0,arm);y.rotation.x=Math.PI/2}
+const cart=P('#a34a2c',{roughness:.3});add(new RB(.52,.035,.2,3,.012),gold,2.62,-.07,-.03,arm);add(new RB(.36,.13,.17,4,.025),cart,2.62,-.155,-.03,arm);{const n=add(cyl(.014,.002,.12,12),steel,2.75,-.262,-.03,arm);n.rotation.z=.32;add(new RB(.12,.05,.08,2,.015),M('#4a3a30'),2.7,-.225,-.03,arm)}
+add(cyl(.17,.18,.09,40),gold,2.55,top+.05,1.6,deck);
+// ---- 真空管アンプ
+const amp=new T.Group();amp.position.set(4.35,0,-1.55);amp.rotation.y=-.3;S.add(amp);
+add(new RB(3.1,1.05,1.7,6,.1),acryl('#fff6e8',.55),0,.66,0,amp);add(new RB(2.94,.9,1.4,4,.05),M('#c98f5c',{roughness:.5}),0,.64,-.05,amp);for(const x of[-1.25,1.25])add(cyl(.13,.15,.14,24),gold,x,.07,.5,amp);
+const face=canvas(512,300,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#fff8e4');q.addColorStop(1,'#ffdf9e');g.fillStyle=q;g.fillRect(0,0,w,h);g.lineWidth=5;for(let i=0;i<=20;i++){const a=(-48+i*4.8)*Math.PI/180,l=i%5?18:34,c=i>14?'#b5452a':'#4b3a2c';g.strokeStyle=c;g.beginPath();g.moveTo(256+Math.sin(a)*212,268-Math.cos(a)*212);g.lineTo(256+Math.sin(a)*(212+l),268-Math.cos(a)*(212+l));g.stroke()}g.strokeStyle='#4b3a2c';g.lineWidth=4;g.beginPath();g.arc(256,268,206,-Math.PI/2-.84,-Math.PI/2+.42);g.stroke();g.strokeStyle='#b5452a';g.lineWidth=9;g.beginPath();g.arc(256,268,206,-Math.PI/2+.42,-Math.PI/2+.84);g.stroke();g.fillStyle='#4b3a2c';g.font='600 40px Georgia,serif';g.textAlign='center';g.fillText('VU',256,190)});
+const faceM=new T.MeshStandardMaterial({map:face,emissive:'#ffd995',emissiveMap:face,emissiveIntensity:.25,roughness:.6}),needles=[];
+for(const x of[-.92,.06]){add(new RB(.92,.62,.06,4,.03),gold,x,.68,.84,amp);add(new T.PlaneGeometry(.82,.5),faceM,x,.68,.874,amp,0);const n=new T.Group();n.position.set(x,.485,.884);amp.add(n);add(new T.BoxGeometry(.011,.37,.004),M('#2e2119'),0,.185,0,n,0);needles.push(n);add(cyl(.045,.045,.02,20),M('#2e2119'),x,.475,.884,amp,0).rotation.x=Math.PI/2}
+for(const [x,y]of[[.86,.84],[1.24,.84],[.86,.5],[1.24,.5]]){const k=add(cyl(.12,.13,.12,36),gold,x,y,.9,amp);k.rotation.x=Math.PI/2;add(new T.BoxGeometry(.018,.09,.01),M('#5a3d22'),x,y+.05,.963,amp,0)}
+const glow=canvas(128,128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,190,105,.95)');q.addColorStop(.35,'rgba(255,150,60,.35)');q.addColorStop(1,'rgba(255,130,40,0)');g.fillStyle=q;g.fillRect(0,0,128,128)});
+const fil=new T.MeshStandardMaterial({color:'#ff9a45',emissive:'#ff7a1c',emissiveIntensity:2}),halo=[],glass=P('#fff5e6',{transparent:true,opacity:.27,depthWrite:false,envMapIntensity:3,roughness:.03});
+const bulb=new T.LatheGeometry([[.0,1.02],[.05,1.0],[.13,.95],[.2,.84],[.235,.68],[.225,.4],[.17,.2],[.15,.1]].map(p=>new T.Vector2(...p)),40);
+for(const [x,z,s]of[[-1.1,-.1,1.12],[-.42,-.1,1.12],[.3,-.1,1.12],[.98,-.1,1.12],[-.76,.42,.66],[.64,.42,.66]]){const t=new T.Group();t.position.set(x,1.18,z);t.scale.setScalar(s);amp.add(t);add(cyl(.18,.2,.15,36),M('#5a3a26',{roughness:.35}),0,.07,0,t);add(cyl(.185,.185,.03,36),gold,0,.15,0,t);const b=add(bulb,glass,0,.06,0,t,0);b.renderOrder=3;add(cyl(.105,.105,.4,24),M('#b9a792',{metalness:.7,roughness:.35,transparent:true,opacity:.55}),0,.5,0,t);
+ for(const q of[-.045,0,.045])add(cyl(.011,.011,.42,8),fil,q,.5,.115,t,0);const h=new T.Sprite(new T.SpriteMaterial({map:glow,transparent:true,depthWrite:false}));h.scale.set(.85,1.1,1);h.position.set(0,.52,.14);t.add(h);halo.push(h)}
+const warm=new T.PointLight('#ff9d4d',3,5,2);warm.position.set(4.2,2,-.7);S.add(warm);
+// ---- ジャケット・ランプ・葉
+const jacketM=M('#fff',{roughness:.55}),jk=new T.Group();jk.position.set(-2.55,1.38,-2.95);jk.rotation.set(-.13,.16,0);S.add(jk);add(new T.BoxGeometry(2.75,2.75,.05),[M('#efe4d0'),M('#efe4d0'),M('#efe4d0'),M('#efe4d0'),jacketM,M('#efe4d0')],0,0,0,jk);
+const lamp=new T.Group();lamp.position.set(1.35,0,-3.05);S.add(lamp);add(cyl(.42,.46,.1,48),gold,0,.05,0,lamp);add(cyl(.06,.06,1.6,24),gold,0,.85,0,lamp);
+const shade=add(new T.SphereGeometry(.82,56,28,0,Math.PI*2,0,Math.PI*.52),new T.MeshStandardMaterial({color:'#fffaf0',emissive:'#ffd9a0',emissiveIntensity:.55,roughness:.35,side:T.DoubleSide}),0,1.55,0,lamp);shade.scale.y=.82;const lp=new T.PointLight('#ffd19a',5,6,2);lp.position.set(1.35,1.6,-2.8);S.add(lp);
+{const leaf=new T.Shape();leaf.moveTo(0,0);leaf.quadraticCurveTo(.34,.5,0,1.25);leaf.quadraticCurveTo(-.34,.5,0,0);const g=new T.ShapeGeometry(leaf,16),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getY(i)*1.5)*-.2);g.computeVertexNormals();const m=M('#7d8f5a',{side:T.DoubleSide,roughness:.5}),pl=new T.Group();pl.position.set(-4.7,0,-2.1);S.add(pl);add(cyl(.5,.38,.8,48),acryl('#ffffff',.5),0,.4,0,pl);add(cyl(.42,.34,.6,40),M('#b98a62'),0,.36,0,pl);for(let i=0;i<13;i++){const l=add(g,m,0,.7,0,pl);l.rotation.set(-.25-.55*(i%3)/2,i*2.4,0,'YXZ');l.scale.setScalar(.95+.3*(i%4)/3)}}
+// ---- 盤から立ちのぼる光の波と、日差しのほこり
+const SEG=150,waves=[];for(let k=0;k<6;k++)for(const wide of[0,1]){const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array((SEG+1)*6),3));const ix=[];for(let i=0;i<SEG;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setIndex(ix);const m=new T.Mesh(g,new T.MeshBasicMaterial({color:wide?'#ffd88a':'#fffbe9',transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false}));m.frustumCulled=false;m.renderOrder=5;m.userData={k,wide};deck.add(m);waves.push(m)}
+const DN=150,dg=new T.BufferGeometry(),dp=new Float32Array(DN*3),ds=[];for(let i=0;i<DN;i++)ds.push([Math.random()*10-4.5,Math.random()*4,Math.random()*5-3,Math.random()*6.3]);dg.setAttribute('position',new T.BufferAttribute(dp,3));
+const dust=new T.Points(dg,new T.PointsMaterial({size:.045,map:canvas(32,32,g=>{const q=g.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'rgba(255,252,235,1)');q.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=q;g.fillRect(0,0,32,32)}),transparent:true,depthWrite:false,opacity:.8}));S.add(dust);
+// ---- 曜日の色と漢字
+const W='月火水木金';let day=-1;
+function paint(d,c){day=d;const col=new T.Color(c);for(const m of[vinyl,side,tint.material,cart])m.color.copy(col);
+ const kan=(g,x,y,s,f)=>{g.fillStyle=f;g.font=`${s}px "DotGothic16",monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(W[d],x,y)};
+ labelM.map?.dispose();labelM.map=canvas(512,512,(g,w)=>{g.fillStyle='#fdf8ec';g.fillRect(0,0,w,w);g.strokeStyle=c;g.lineWidth=8;g.beginPath();g.arc(256,256,236,0,7);g.stroke();kan(g,256,262,300,c)});labelM.needsUpdate=true;
+ jacketM.map?.dispose();jacketM.map=canvas(1024,1024,(g,w)=>{g.fillStyle='#fbf1dd';g.fillRect(0,0,w,w);g.fillStyle=c;g.beginPath();g.arc(640,430,300,0,7);g.fill();for(let i=0;i<7;i++){g.fillStyle=i%2?'#fbf1dd':c;g.globalAlpha=i%2?1:.35+.09*i;g.beginPath();g.moveTo(0,1024);for(let x=0;x<=1024;x+=16)g.lineTo(x,650+i*56+Math.sin(x/150+i*.9)*34);g.lineTo(1024,1024);g.fill()}g.globalAlpha=1;kan(g,640,440,400,'#fbf1dd');g.fillStyle=c;g.font='84px "DotGothic16",monospace';g.textAlign='left';g.fillText('BOSSA',70,130);g.fillText('NOVA',70,224)});jacketM.needsUpdate=true;still=true}
+// ---- カメラ: 針のアップ → 真空管 → メーター → 引き
+const wideP=V(-.5,4.0,9.6),wideL=V(.95,.95,-.7);
+const nW=V(.95,.9,1.25),PA=[V(2.0,1.35,3.5),V(1.75,1.22,2.9),V(2.9,1.75,2.9),V(3.6,2.15,2.7),V(3.45,1.35,2.6),V(2.0,2.4,5.2),wideP],LA=[nW,nW,V(3.4,1.7,-1.2),V(4.2,1.8,-1.6),V(3.95,.85,-1),V(1.5,1,-.6),wideL];
+const cp=new T.CatmullRomCurve3(PA,false,'centripetal'),cl=new T.CatmullRomCurve3(LA,false,'catmullrom',.4),TOUR=22,ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+let tour=-1,was=false,still=true,lastT=0,el=0,spin=0,pw=0,ar=2.45,lift=1,lv=0,sinceTour=0;const look=wideL.clone(),pos=wideP.clone();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;const H=2*Math.atan(Math.tan(T.MathUtils.degToRad(15))*1.78);cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(H/2)/Math.min(cam.aspect,2.3)));cam.updateProjectionMatrix();still=true}
+new ResizeObserver(size).observe(stage);size();
+function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);el+=dt;pw+=((s.playing?1:0)-pw)*Math.min(1,dt*1.6);
+ if(s.playing&&!was&&!calm){tour=0}if(!s.playing&&was)tour=-1;was=s.playing;
+ // 腕は盤の上へ動いてから下りる
+ const goal=s.playing?1.7-.92*s.p:2.45,mv=goal-ar;ar+=Math.sign(mv)*Math.min(Math.abs(mv),dt*(s.playing?.7:.8));const near=Math.abs(goal-ar)<.02;lift+=((s.playing&&near?0:1)-lift)*Math.min(1,dt*2.2);
+ arm.rotation.y=-phi(ar);arm.rotation.z=-.005+lift*.085;if(!near||lift>.02&&lift<.98)R.shadowMap.needsUpdate=true;
+ spin+=dt*3.49*pw;disc.rotation.y=-spin;
+ // メーターは曲の波を読めないので、ボサノバの速さに合わせたゆらぎで動かす
+ const b=el*2.05,beat=Math.max(0,Math.sin(b*Math.PI))**6*.32+Math.max(0,Math.sin((b*1.5+.3)*Math.PI))**8*.2;lv+=(pw*(.4+beat+.13*Math.sin(el*.7)+.08*Math.sin(el*2.9))-lv)*Math.min(1,dt*7);
+ needles.forEach((n,i)=>n.rotation.z=.82-1.5*Math.min(1,lv+(i?.05*Math.sin(el*3.3)*pw:0)));
+ const g=.3+pw*(.55+lv*.45);fil.emissiveIntensity=.6+g*2.6;halo.forEach((h,i)=>h.material.opacity=g*(.82+.1*Math.sin(el*2+i)));warm.intensity=g*5;faceM.emissiveIntensity=.15+pw*.4;
+ for(const m of waves){const {k,wide}=m.userData,q=(el*.075+k/6)%1,r=.62+q*1.2,a=Math.sin(q*Math.PI)**.8*pw,y0=top2+.05+q*.62,p=m.geometry.attributes.position.array,w=wide?.05:.012;m.material.opacity=a*(wide?.34:.95);m.visible=a>.01;if(!m.visible)continue;
+  for(let i=0;i<=SEG;i++){const h=i/SEG*Math.PI*2,z=Math.sin(h*5+el*1.4+k)*.5+Math.sin(h*9-el*1.1+k*2)*.3+Math.sin(h*3+el*.7)*.45,rr=r+z*.055*(1+lv),y=y0+(Math.sin(h*4-el*1.2+k*1.7)*.6+Math.sin(h*7+el*1.6)*.4)*(.05+.13*lv),x=C.x+Math.cos(h)*rr,c=Math.sin(h)*rr,j=i*6;p[j]=x;p[j+1]=y-w/2;p[j+2]=c;p[j+3]=x+Math.cos(h)*w*.5;p[j+4]=y+w/2;p[j+5]=c+Math.sin(h)*w*.5}m.geometry.attributes.position.needsUpdate=true}
+ ds.forEach((d,i)=>{dp[i*3]=d[0]+Math.sin(el*.13+d[3])*.5;dp[i*3+1]=(d[1]+el*.03)%4;dp[i*3+2]=d[2]+Math.cos(el*.11+d[3])*.4});dg.attributes.position.needsUpdate=true;
+ // カメラ
+ if(tour>=0){tour+=dt;const u=tour<3?ease(tour/3)*.1:.1+ease((tour-3)/(TOUR-3))*.9;cp.getPoint(u,pos);cl.getPoint(u,look);if(tour>TOUR){tour=-1;sinceTour=0}}
+ else{sinceTour+=dt;const a=calm?0:el*.07,tx=wideP.x+Math.sin(a)*1.5,ty=wideP.y+Math.sin(a*.7)*.35,tz=wideP.z-(1-Math.cos(a*.6))*.8,f=Math.min(1,dt*.9);pos.lerp(V(tx,ty,tz),f);look.lerp(wideL,f);if(s.playing&&!calm&&sinceTour>180)tour=0}
+ cam.position.copy(pos);cam.lookAt(look);if(still){R.shadowMap.needsUpdate=true;still=false}R.render(S,cam)}
+function loop(t){requestAnimationFrame(loop);const busy=window.bgmState().playing||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt)}
+R.domElement.addEventListener('webglcontextlost',()=>document.body.classList.remove('gl'));
+window.bgmSceneTest={go(t,n=1){tour=t;for(let i=0;i<n;i++)draw(.05)},wide(n){tour=-1;pos.copy(wideP);look.copy(wideL);for(let i=0;i<n;i++)draw(.05)},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles})};
+await document.fonts.load('100px "DotGothic16"',W+'BOSSANOVA').catch(()=>{});document.body.classList.add('gl');size();requestAnimationFrame(loop);
