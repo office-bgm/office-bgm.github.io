@@ -57,9 +57,11 @@ body{background:linear-gradient(#e8c491,#d9b07c)}
 #room{position:fixed;inset:0;z-index:-1;background:#e0b985}#room canvas{width:100%;height:100%;display:block}
 #room::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 46% 34%,#0000 52%,#5b2f1247)}
 main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
-#stage{display:none}.gl #stage{display:block;position:relative;height:calc(100vh - 244px);min-height:320px;margin:0 calc(0px - max(20px,2.4vw))}
+#stage{display:none}.gl #stage,.wait #stage{display:block;position:relative;height:calc(100vh - 244px);min-height:320px;margin:0 calc(0px - max(20px,2.4vw))}
 #tap{position:absolute;inset:0;border:0;background:none;cursor:pointer;width:100%}
-#deck{max-width:520px;margin:20px auto}.gl #deck{display:none}
+#deck{max-width:520px;margin:20px auto}.gl #deck,.wait #deck{display:none}
+/* 3Dの用意ができるまで背景だけを見せ、できたらふわっと出す */
+#room{opacity:0;transition:opacity .9s}#room.on{opacity:1}
 #bar{display:flex;gap:16px;align-items:stretch;justify-content:center;padding-top:4px}
 #tv{flex:none;width:374px;height:210px;min-height:200px;aspect-ratio:auto;border-radius:18px;background:#2b1a0e40;box-shadow:0 0 0 1px #ffffff66,0 24px 44px -22px #2b1404cc}
 #dock,#opt,#cafe{background:linear-gradient(155deg,#fffaf28f,#fff4e24d 50%,#fff8ec73);backdrop-filter:blur(18px) saturate(1.2);border:1px solid #ffffff80;border-radius:24px;box-shadow:inset 0 1px 0 #ffffffcc,0 24px 50px -28px #4a260ab3}
@@ -95,10 +97,13 @@ main{display:block;max-width:none;padding:0 max(20px,2.4vw) 20px}
 #cafe{position:absolute;z-index:3;left:50%;top:18px;transform:translate(-50%,-110px);opacity:0;visibility:hidden;transition:transform .8s,opacity .8s,visibility .8s;display:flex;align-items:center;gap:18px;padding:14px 28px;color:var(--ink);font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
 #cafe.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 #cafe b{font:300 54px/1 Jost,sans-serif;letter-spacing:-.02em}#cafe small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
-@media(max-width:940px){.gl #stage{height:max(300px,calc(100vh - 510px))}#bar{flex-direction:column;align-items:center}#tv,#dock{width:100%;max-width:560px;flex:none}#dock{height:auto;gap:12px;padding:16px 16px 6px}#opt{position:static;width:100%;max-width:560px;max-height:none;margin:16px auto 0}}
+@media(max-width:940px){.gl #stage,.wait #stage{height:max(300px,calc(100vh - 510px))}#bar{flex-direction:column;align-items:center}#tv,#dock{width:100%;max-width:560px;flex:none}#dock{height:auto;gap:12px;padding:16px 16px 6px}#opt{position:static;width:100%;max-width:560px;max-height:none;margin:16px auto 0}}
 @media(max-width:560px){#row{grid-template-columns:minmax(0,1fr);gap:8px}}
 </style>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><link rel="modulepreload" href="./lib/three.module.min.js"></head><body class="wait"><script>
+// 3Dが使えないパソコンでだけ、平らなプレーヤーを出す
+{const flat=()=>document.body.classList.contains('gl')||document.body.classList.remove('wait');addEventListener('error',e=>{if(!e.target.tagName||/scene\.js|lib\//.test(e.target.src||''))flat()},true);addEventListener('unhandledrejection',flat);setTimeout(flat,25000)}
+</script>
 <main>
 <div id="stage"><button id="tap" aria-label="再生・停止"></button></div>
 <div id="cafe" role="status"></div>
@@ -243,7 +248,7 @@ const tb=new Audio();tb.onended=tb.onpause=()=>vol();document.querySelectorAll('
 }</script>
 <script>
 // 新しい版が出ていたら、曲が止まっている時だけ自動で読み直す
-const VER='ec5a9fa7';async function fresher(){try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER&&!want&&!location.search.includes(v))location.replace('?v='+v)}catch{}}
+const VER='e996de23';async function fresher(){try{const v=(await(await fetch('v.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!=VER&&!want&&!location.search.includes(v))location.replace('?v='+v)}catch{}}
 fresher();setInterval(fresher,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 </script>
-<script type="module" src="scene.js?v=ec5a9fa7"></script></body></html>
+<script type="module" src="scene.js?v=e996de23"></script></body></html>

@@ -123,7 +123,7 @@ function draw(dt){const s=window.bgmState();if(s.day!=day)paint(s.day,s.color);e
  if(tour>=0){tour+=dt;const u=tour<3?ease(tour/3)*.1:.1+ease((tour-3)/(TOUR-3))*.9;cp.getPoint(u,pos);cl.getPoint(u,look);if(tour>TOUR){tour=-1;sinceTour=0}}
  else{sinceTour+=dt;const a=calm?0:el*.07,tx=wideP.x+Math.sin(a)*1.5,ty=wideP.y+Math.sin(a*.7)*.35,tz=wideP.z-(1-Math.cos(a*.6))*.8,f=Math.min(1,dt*.9);pos.lerp(V(tx,ty,tz),f);look.lerp(wideL,f);if(s.playing&&!calm&&sinceTour>180)tour=0}
  cam.position.copy(pos);cam.lookAt(look);if(still){R.shadowMap.needsUpdate=true;still=false}R.render(S,cam)}
-function loop(t){requestAnimationFrame(loop);const b0=window.bgmState(),busy=b0.playing||b0.cafe||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt)}
-R.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('gl');room.remove()});
+function loop(t){requestAnimationFrame(loop);const b0=window.bgmState(),busy=b0.playing||b0.cafe||pw>.02||lift<.98,gap=busy?32:calm?500:60;if(document.hidden||t-lastT<gap)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;draw(dt);if(!room.className)room.className='on'}
+R.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('gl','wait');room.remove()});
 window.bgmSceneTest={go(t,n=1){tour=t;for(let i=0;i<n;i++)draw(.05)},wide(n){tour=-1;pos.copy(wideP);look.copy(wideL);for(let i=0;i<n;i++)draw(.05)},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles})};
 document.body.classList.add('gl');size();requestAnimationFrame(loop);
